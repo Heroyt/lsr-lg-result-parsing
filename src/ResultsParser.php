@@ -30,7 +30,6 @@ class ResultsParser
         protected readonly array $systems,
     ) {
         foreach ($this->systems as $system => $parser) {
-            /** @phpstan-ignore function.impossibleType */
             if ( ! is_subclass_of($parser, ResultsParserInterface::class)) {
                 throw new InvalidArgumentException('Invalid system settings for "' . $system . '"');
             }

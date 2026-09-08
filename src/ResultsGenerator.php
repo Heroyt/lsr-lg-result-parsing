@@ -28,7 +28,6 @@ class ResultsGenerator
         protected readonly array $systems,
     ) {
         foreach ($this->systems as $system => $parser) {
-            /** @phpstan-ignore function.impossibleType */
             if ( ! is_subclass_of($parser, ResultsGeneratorInterface::class)) {
                 throw new InvalidArgumentException('Invalid system settings for "' . $system . '"');
             }
