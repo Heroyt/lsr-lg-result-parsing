@@ -41,3 +41,4 @@ Temporary Items
 composer.lock
 results
 temp
+/.php-cs-fixer.cache

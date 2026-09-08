@@ -32,7 +32,9 @@
   },
   "scripts": {
     "phpstan": "./vendor/bin/phpstan",
-    "phpcbf": "./vendor/bin/phpcbf"
+    "cs:fix": "./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php",
+    "cbf": "@cs:fix",
+    "cs": "./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php --dry-run --diff"
   },
   "require": {
     "php": "^8.4",
@@ -47,6 +49,6 @@
     "phpunit/phpunit": "^11",
     "phpstan/phpstan": "^2.0",
     "phpstan/extension-installer": "^1.4",
-    "squizlabs/php_codesniffer": "^3.0"
+    "friendsofphp/php-cs-fixer": "^3.95"
   }
 }
