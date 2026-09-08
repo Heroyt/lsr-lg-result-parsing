@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @author Tomáš Vojík <xvojik00@stud.fit.vutbr.cz>, <vojik@wboy.cz>
  */
 
 namespace Lsr\Lg\Results;
 
+use InvalidArgumentException;
 use Lsr\Exceptions\FileException;
 use Lsr\LaserLiga\PlayerInterface;
 use Lsr\LaserLiga\PlayerProviderInterface;
@@ -47,12 +50,12 @@ abstract class AbstractResultsParser implements ResultsParserInterface
         protected readonly string $gameClass,
         protected readonly ?Logger $logger = null,
     ) {
-        if (!class_exists($this->gameClass)) {
-            throw new \InvalidArgumentException('Game class "'.$this->gameClass.'" does not exist');
+        if ( ! class_exists($this->gameClass)) {
+            throw new InvalidArgumentException('Game class "' . $this->gameClass . '" does not exist');
         }
-        if (!is_subclass_of($this->gameClass, GameInterface::class)) {
-            throw new \InvalidArgumentException(
-                'Game class "'.$this->gameClass.'" is not a valid game class (must implement GameInterface)'
+        if ( ! is_subclass_of($this->gameClass, GameInterface::class)) {
+            throw new InvalidArgumentException(
+                'Game class "' . $this->gameClass . '" is not a valid game class (must implement GameInterface)',
             );
         }
     }
@@ -60,7 +63,7 @@ abstract class AbstractResultsParser implements ResultsParserInterface
     /**
      * @return iterable<string>
      */
-    public function getFileLines() : iterable {
+    public function getFileLines(): iterable {
         $separator = "\r\n";
         $line = strtok($this->getFileContents(), $separator);
         while ($line !== false) {
@@ -72,7 +75,7 @@ abstract class AbstractResultsParser implements ResultsParserInterface
     /**
      * @return string
      */
-    public function getFileContents() : string {
+    public function getFileContents(): string {
         return $this->fileContents;
     }
 
@@ -81,7 +84,7 @@ abstract class AbstractResultsParser implements ResultsParserInterface
      *
      * @return string[][]
      */
-    public function matchAll(string $pattern) : array {
+    public function matchAll(string $pattern): array {
         if (isset($this->matches[$pattern])) {
             return $this->matches[$pattern];
         }
@@ -96,16 +99,16 @@ abstract class AbstractResultsParser implements ResultsParserInterface
      * @return $this
      * @throws FileException
      */
-    public function setFile(string $fileName) : static {
-        if (!file_exists($fileName) || !is_readable($fileName)) {
-            throw new FileException('File "'.$fileName.'" does not exist or is not readable');
+    public function setFile(string $fileName): static {
+        if ( ! file_exists($fileName) || ! is_readable($fileName)) {
+            throw new FileException('File "' . $fileName . '" does not exist or is not readable');
         }
 
         $this->fileName = $fileName;
 
         $contents = file_get_contents($this->fileName);
         if ($contents === false) {
-            throw new FileException('File "'.$this->fileName.'" read failed');
+            throw new FileException('File "' . $this->fileName . '" read failed');
         }
         $this->fileContents = mb_convert_encoding($contents, 'UTF-8');
         $mtime = filemtime($this->fileName);
@@ -117,14 +120,14 @@ abstract class AbstractResultsParser implements ResultsParserInterface
     /**
      * @return $this
      */
-    public function setContents(string $contents) : static {
+    public function setContents(string $contents): static {
         $this->fileContents = $contents;
         $this->sourceMtime = null;
         $this->matches = [];
         return $this;
     }
 
-    public function setSource(string $displayPath, string $contents, ?int $mtime = null) : static {
+    public function setSource(string $displayPath, string $contents, ?int $mtime = null): static {
         $this->fileName = $displayPath;
         $this->fileContents = mb_convert_encoding($contents, 'UTF-8');
         $this->sourceMtime = $mtime;
@@ -132,17 +135,17 @@ abstract class AbstractResultsParser implements ResultsParserInterface
         return $this;
     }
 
-    public function getSourcePath() : string {
+    public function getSourcePath(): string {
         return $this->fileName;
     }
 
-    public function getSourceBaseName() : string {
+    public function getSourceBaseName(): string {
         $pathInfo = pathinfo($this->getSourcePath());
 
         return $pathInfo['filename'];
     }
 
-    public function getSourceMtime() : ?int {
+    public function getSourceMtime(): ?int {
         return $this->sourceMtime;
     }
 
@@ -152,5 +155,5 @@ abstract class AbstractResultsParser implements ResultsParserInterface
      *
      * @return void
      */
-    abstract protected function processExtensions(GameInterface $game, array $meta) : void;
+    abstract protected function processExtensions(GameInterface $game, array $meta): void;
 }

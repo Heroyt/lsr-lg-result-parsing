@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @author Tomáš Vojík <xvojik00@stud.fit.vutbr.cz>, <vojik@wboy.cz>
  */
@@ -25,11 +27,12 @@ class Timing implements InsertExtendInterface
         public int $before = 0,
         public int $gameLength = 0,
         public int $after = 0,
-    ) {}
+    ) {
+    }
 
-    public static function parseRow(Row $row) : static {
+    public static function parseRow(Row $row): static {
         return new static(
-        /** @phpstan-ignore cast.int */
+            /** @phpstan-ignore cast.int */
             (int)($row->timing_before ?? 0),
             /** @phpstan-ignore cast.int */
             (int)($row->timing_game_length ?? 0),
@@ -43,7 +46,7 @@ class Timing implements InsertExtendInterface
      *
      * @return void
      */
-    public function addQueryData(array &$data) : void {
+    public function addQueryData(array &$data): void {
         $data['timing_before'] = $this->before;
         $data['timing_game_length'] = $this->gameLength;
         $data['timing_after'] = $this->after;

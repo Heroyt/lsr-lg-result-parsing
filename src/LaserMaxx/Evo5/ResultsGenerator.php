@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx\Evo5;
 
+use JsonException;
 use Lsr\Lg\Results\Enums\GameModeType;
 use Lsr\Lg\Results\Interface\Models\GameInterface;
 use Lsr\Lg\Results\Timing;
@@ -16,39 +18,38 @@ use Lsr\Lg\Results\Timing;
  */
 class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
 {
-
     /**
      * @template G of GameInterface
      * @param G $game
      * @return bool
      * @phpstan-assert-if-true Game $game
      */
-    public static function checkGame(GameInterface $game) : bool {
+    public static function checkGame(GameInterface $game): bool {
         return $game instanceof Evo5GameInterface;
     }
 
     /**
      * @param Game $game
      * @return string
-     * @throws \JsonException
+     * @throws JsonException
      */
-    public function generate(GameInterface $game) : string {
+    public function generate(GameInterface $game): string {
         return
-            $this->getHeader($game)."\n".
-            $this->getGroup($game)."\n".
-            $this->getPack($game)."\n".
-            $this->getTeam($game)."\n".
-            $this->getPackx($game)."\n".
-            $this->getPacky($game)."\n".
-            $this->getTeamx($game)."\n".
-            $this->getHits($game)."\nGAMECLONES{0}#\n";
+            $this->getHeader($game) . "\n" .
+            $this->getGroup($game) . "\n" .
+            $this->getPack($game) . "\n" .
+            $this->getTeam($game) . "\n" .
+            $this->getPackx($game) . "\n" .
+            $this->getPacky($game) . "\n" .
+            $this->getTeamx($game) . "\n" .
+            $this->getHits($game) . "\nGAMECLONES{0}#\n";
     }
 
     /**
      * @param Game $game
      * @return string
      */
-    public function getHeader(Evo5GameInterface $game) : string {
+    public function getHeader(Evo5GameInterface $game): string {
         $fileNum = $game->fileNumber;
         $timing = $game->timing ?? new Timing(20, 15, 10);
         assert($game->start !== null);
@@ -95,7 +96,7 @@ class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
      * @param Game $game
      * @return string
      */
-    public function getPack(Evo5GameInterface $game) : string {
+    public function getPack(Evo5GameInterface $game): string {
         $players = [];
         foreach ($game->players as $player) {
             $players[] = sprintf(
@@ -113,7 +114,7 @@ class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
      * @param Game $game
      * @return string
      */
-    public function getPackx(Evo5GameInterface $game) : string {
+    public function getPackx(Evo5GameInterface $game): string {
         $players = [];
         foreach ($game->players as $player) {
             $players[] = sprintf(
@@ -134,7 +135,7 @@ class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
      * @param Game $game
      * @return string
      */
-    public function getPacky(Evo5GameInterface $game) : string {
+    public function getPacky(Evo5GameInterface $game): string {
         $players = [];
         foreach ($game->players as $player) {
             $players[] = sprintf(
@@ -166,7 +167,7 @@ class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
      * @param Game $game
      * @return string
      */
-    public function getTeamx(Evo5GameInterface $game) : string {
+    public function getTeamx(Evo5GameInterface $game): string {
         $teams = [];
         foreach ($game->teams as $team) {
             $teams[] = sprintf(

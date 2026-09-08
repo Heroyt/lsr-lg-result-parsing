@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @author Tomáš Vojík <xvojik00@stud.fit.vutbr.cz>, <vojik@wboy.cz>
  */
@@ -29,7 +31,7 @@ abstract class AbstractCollection extends ModelCollection implements CollectionI
      *
      * @return static
      */
-    public static function fromArray(array $array) : AbstractCollection {
+    public static function fromArray(array $array): AbstractCollection {
         return new (static::class)($array);
     }
 
@@ -38,7 +40,7 @@ abstract class AbstractCollection extends ModelCollection implements CollectionI
      *
      * @return T[]
      */
-    public function getAll() : array {
+    public function getAll(): array {
         return $this->models;
     }
 
@@ -52,16 +54,16 @@ abstract class AbstractCollection extends ModelCollection implements CollectionI
      *
      * @return $this
      */
-    public function set(Model $value, int $key) : AbstractCollection {
-        if (!$this->checkType($value)) {
+    public function set(Model $value, int $key): AbstractCollection {
+        if ( ! $this->checkType($value)) {
             throw new InvalidCollectionClassException(
-                'Class '.get_class($value).' cannot be added to collection of type '.$this->type
+                'Class ' . get_class($value) . ' cannot be added to collection of type ' . $this->type,
             );
         }
-        if (!empty($this->models[$key])) {
-            throw new InvalidArgumentException('Cannot set data for key: '.$key.' - the key is not available.');
+        if ( ! empty($this->models[$key])) {
+            throw new InvalidArgumentException('Cannot set data for key: ' . $key . ' - the key is not available.');
         }
-        if (!$this->contains($value)) {
+        if ( ! $this->contains($value)) {
             $this->models[$key] = $value;
         }
         return $this;
@@ -74,8 +76,8 @@ abstract class AbstractCollection extends ModelCollection implements CollectionI
      *
      * @return bool
      */
-    protected function checkType(Model $value) : bool {
-        if (!isset($this->type)) {
+    protected function checkType(Model $value): bool {
+        if ( ! isset($this->type)) {
             $this->type = get_class($value);
             return true;
         }
@@ -89,7 +91,7 @@ abstract class AbstractCollection extends ModelCollection implements CollectionI
      *
      * @return bool
      */
-    public function contains(Model $model) : bool {
+    public function contains(Model $model): bool {
         if (in_array($model, $this->models, true)) {
             return true;
         }
@@ -101,7 +103,7 @@ abstract class AbstractCollection extends ModelCollection implements CollectionI
      *
      * @return T|null
      */
-    public function get(int $key) : ?Model {
+    public function get(int $key): ?Model {
         if (empty($this->models[$key])) {
             return null;
         }
@@ -113,7 +115,7 @@ abstract class AbstractCollection extends ModelCollection implements CollectionI
      *
      * @return string
      */
-    public function getType() : string {
+    public function getType(): string {
         $first = $this->first();
         return isset($first) ? get_class($first) : $this->type;
     }
@@ -125,7 +127,7 @@ abstract class AbstractCollection extends ModelCollection implements CollectionI
      *
      * @return $this
      */
-    public function sort(callable $callback) : AbstractCollection {
+    public function sort(callable $callback): AbstractCollection {
         usort($this->models, $callback);
         return $this;
     }

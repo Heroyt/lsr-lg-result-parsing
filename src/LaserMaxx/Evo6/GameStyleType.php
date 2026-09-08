@@ -1,11 +1,11 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx\Evo6;
 
-enum GameStyleType : int
+enum GameStyleType: int
 {
-
     case SOLO                = 0;
     case TEAM                = 1;
     case TEAM_CAPTURE        = 2;

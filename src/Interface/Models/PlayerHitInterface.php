@@ -1,16 +1,18 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\Interface\Models;
+
+use JsonSerializable;
 
 /**
  * @template P of PlayerInterface
  * @property P $playerTarget
  * @property P $playerShot
  */
-interface PlayerHitInterface extends \JsonSerializable
+interface PlayerHitInterface extends JsonSerializable
 {
-
     /** @var P */
     public PlayerInterface $playerTarget {
         get;
@@ -28,11 +30,11 @@ interface PlayerHitInterface extends \JsonSerializable
         set;
     }
 
-    public function save() : bool;
+    public function save(): bool;
 
     /**
      * @return array{id_player:int|null,id_target:int|null,count:int|null}
      */
-    public function getQueryData() : array;
+    public function getQueryData(): array;
 
 }

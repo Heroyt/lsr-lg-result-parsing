@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Lsr\Lg\Results\Interface;
 
 use Lsr\Lg\Results\AbstractResultsParser;
@@ -14,5 +16,5 @@ interface ResultParserExtensionInterface
      * @param AbstractResultsParser<Game> $parser
      * @return void
      */
-    public function parse(GameInterface $game, array $meta, AbstractResultsParser $parser) : void;
+    public function parse(GameInterface $game, array $meta, AbstractResultsParser $parser): void;
 }

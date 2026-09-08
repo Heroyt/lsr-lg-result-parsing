@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx\Evo5;
@@ -23,14 +24,15 @@ final class BonusCounts implements InsertExtendInterface
         public int $invisibility = 0,
         public int $machineGun = 0,
         public int $shield = 0,
-    ) {}
+    ) {
+    }
 
     /**
      * @inheritDoc
      */
-    public static function parseRow(Row $row) : static {
+    public static function parseRow(Row $row): static {
         return new static(
-        /** @phpstan-ignore cast.int */
+            /** @phpstan-ignore cast.int */
             (int)($row->bonus_agent ?? 0),
             /** @phpstan-ignore cast.int */
             (int)($row->bonus_invisibility ?? 0),
@@ -46,7 +48,7 @@ final class BonusCounts implements InsertExtendInterface
      *
      * @param  array<string, mixed>  $data
      */
-    public function addQueryData(array &$data) : void {
+    public function addQueryData(array &$data): void {
         $data['bonus_agent'] = $this->agent;
         $data['bonus_invisibility'] = $this->invisibility;
         $data['bonus_machine_gun'] = $this->machineGun;
@@ -56,7 +58,7 @@ final class BonusCounts implements InsertExtendInterface
     /**
      * @return array<string,mixed>
      */
-    public function getArray() : array {
+    public function getArray(): array {
         $data = [];
         $data['agent'] = $this->agent;
         $data['invisibility'] = $this->invisibility;
@@ -65,7 +67,7 @@ final class BonusCounts implements InsertExtendInterface
         return $data;
     }
 
-    public function getSum() : int {
+    public function getSum(): int {
         return $this->agent + $this->invisibility + $this->machineGun + $this->shield;
     }
 }

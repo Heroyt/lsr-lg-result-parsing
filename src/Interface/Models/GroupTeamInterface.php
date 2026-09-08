@@ -1,13 +1,14 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\Interface\Models;
 
 interface GroupTeamInterface
 {
-	public string $key {
-		get;
-	}
+    public string $key {
+        get;
+    }
 
     public float $skill {
         get;
@@ -98,7 +99,7 @@ interface GroupTeamInterface
         set;
     }
 
-	public function addColor(int|string $color) : void;
+    public function addColor(int|string $color): void;
 
-	public function addPlayer(GroupPlayerInterface ...$players) : void;
+    public function addPlayer(GroupPlayerInterface ...$players): void;
 }

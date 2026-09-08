@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx;
@@ -12,7 +13,6 @@ use Lsr\Orm\Interfaces\InsertExtendInterface;
  */
 class VipSettings implements InsertExtendInterface
 {
-
     public function __construct(
         public bool $on = false,
         public int     $lives = 0,
@@ -23,12 +23,13 @@ class VipSettings implements InsertExtendInterface
         public HitType $hitType = HitType::NORMAL,
         public bool    $blastShots = false,
         public bool    $ignoreTeammateHits = false,
-    ) {}
+    ) {
+    }
 
     /**
      * @inheritDoc
      */
-    public static function parseRow(Row $row) : ?static {
+    public static function parseRow(Row $row): ?static {
         return new static(
             on                : (bool) $row->vip_on,
             /** @phpstan-ignore cast.int */
@@ -50,7 +51,7 @@ class VipSettings implements InsertExtendInterface
     /**
      * @inheritDoc
      */
-    public function addQueryData(array &$data) : void {
+    public function addQueryData(array &$data): void {
         $data['vip_on'] = $this->on;
         $data['vip_lives'] = $this->lives;
         $data['vip_ammo'] = $this->ammo;

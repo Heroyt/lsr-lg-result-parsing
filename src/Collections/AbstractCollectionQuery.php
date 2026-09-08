@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @author Tomáš Vojík <xvojik00@stud.fit.vutbr.cz>, <vojik@wboy.cz>
  */
@@ -29,9 +31,8 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      * @param AbstractCollection<T> $collection
      */
     public function __construct(
-        protected AbstractCollection $collection
-    )
-    {
+        protected AbstractCollection $collection,
+    ) {
     }
 
     /**
@@ -39,8 +40,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      *
      * @return T|null
      */
-    public function first(): ?Model
-    {
+    public function first(): ?Model {
         /** @noinspection LoopWhichDoesNotLoopInspection */
         foreach ($this->get() as $data) {
             return $data;
@@ -53,8 +53,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      *
      * @return AbstractCollection<T>
      */
-    public function get(): AbstractCollection
-    {
+    public function get(): AbstractCollection {
         $collection = clone $this->collection;
         $this
             ->applyFilters($collection)
@@ -69,8 +68,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      * @return $this
      * @pre AbstractCollectionQuery::$sortBy must be validated to exist before
      */
-    protected function sort(CollectionInterface $collection): AbstractCollectionQuery
-    {
+    protected function sort(CollectionInterface $collection): AbstractCollectionQuery {
         if (empty($this->sortBy)) {
             return $this;
         }
@@ -81,7 +79,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
                     $paramB = $modelB->{$this->sortBy}();
                     return $this->compare($paramA, $paramB);
 
-                }
+                },
             );
         } elseif (property_exists($this->getType(), $this->sortBy)) {
             $collection->sort(
@@ -89,7 +87,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
                     $paramA = $modelA->{$this->sortBy};
                     $paramB = $modelB->{$this->sortBy};
                     return $this->compare($paramA, $paramB);
-                }
+                },
             );
         }
         return $this;
@@ -98,13 +96,11 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
     /**
      * @return string
      */
-    protected function getType(): string
-    {
+    protected function getType(): string {
         return $this->collection->getType();
     }
 
-    protected function compare(mixed $paramA, mixed $paramB): int|float
-    {
+    protected function compare(mixed $paramA, mixed $paramB): int|float {
         if (is_numeric($paramA) && is_numeric($paramB)) {
             return $this->sortDirection === SortType::ASC ? $paramA - $paramB : $paramB - $paramA;
         }
@@ -113,7 +109,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
                 strcmp($paramB, $paramA);
         }
         throw new InvalidQueryParameterException(
-            'Invalid orderBy type ' . gettype($paramA) . '. Sort expects numeric or string values.'
+            'Invalid orderBy type ' . gettype($paramA) . '. Sort expects numeric or string values.',
         );
     }
 
@@ -122,8 +118,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      *
      * @return $this
      */
-    protected function applyFilters(CollectionInterface $collection): AbstractCollectionQuery
-    {
+    protected function applyFilters(CollectionInterface $collection): AbstractCollectionQuery {
         foreach ($this->filters as $filer) {
             $filer->apply($collection);
         }
@@ -135,8 +130,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      *
      * @return CollectionQueryInterface<T>
      */
-    public function sortBy(string $param): CollectionQueryInterface
-    {
+    public function sortBy(string $param): CollectionQueryInterface {
         $method = 'get' . Strings::firstUpper($param);
         if (method_exists($this->getType(), $method)) {
             $this->sortBy = $method;
@@ -147,7 +141,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
             return $this;
         }
         throw new InvalidQueryParameterException(
-            'Invalid query parameter. Neither ' . $this->getType() . '::$' . $param . ' or ' . $this->getType() . '::' . $method . '() does not exist.'
+            'Invalid query parameter. Neither ' . $this->getType() . '::$' . $param . ' or ' . $this->getType() . '::' . $method . '() does not exist.',
         );
     }
 
@@ -157,8 +151,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      *
      * @return CollectionQueryInterface<T>
      */
-    public function filter(string $param, ...$values): CollectionQueryInterface
-    {
+    public function filter(string $param, ...$values): CollectionQueryInterface {
         if (property_exists($this->getType(), $param)) {
             $this->filters[] = new CollectionQueryFilter($param, $values);
             return $this;
@@ -169,7 +162,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
             return $this;
         }
         throw new InvalidQueryParameterException(
-            'Invalid query parameter. Neither ' . $this->getType() . '::$' . $param . ' or ' . $this->getType() . '::' . $method . '() does not exist.'
+            'Invalid query parameter. Neither ' . $this->getType() . '::$' . $param . ' or ' . $this->getType() . '::' . $method . '() does not exist.',
         );
     }
 
@@ -180,28 +173,25 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      *
      * @return CollectionQueryInterface<T>
      */
-    public function addFilter(CollectionQueryFilterInterface $filter): CollectionQueryInterface
-    {
+    public function addFilter(CollectionQueryFilterInterface $filter): CollectionQueryInterface {
         $this->filters[] = $filter;
         return $this;
     }
 
-    public function pluck(string $param): array
-    {
+    public function pluck(string $param): array {
         if (property_exists($this->getType(), $param)) {
-            return $this->map(static fn(Model $model) => $model->$param);
+            return $this->map(static fn (Model $model) => $model->$param);
         }
         $method = 'get' . Strings::firstUpper($param);
         if (method_exists($this->getType(), $method)) {
-            return $this->map(static fn(Model $model) => $model->$method());
+            return $this->map(static fn (Model $model) => $model->$method());
         }
         throw new InvalidQueryParameterException(
-            'Invalid query parameter. Neither ' . $this->getType() . '::$' . $param . ' or ' . $this->getType() . '::' . $method . '() does not exist.'
+            'Invalid query parameter. Neither ' . $this->getType() . '::$' . $param . ' or ' . $this->getType() . '::' . $method . '() does not exist.',
         );
     }
 
-    public function map(callable $callback): array
-    {
+    public function map(callable $callback): array {
         return array_map($callback, $this->get()->getAll());
     }
 
@@ -210,8 +200,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      *
      * @return CollectionQueryInterface<T>
      */
-    public function asc(): CollectionQueryInterface
-    {
+    public function asc(): CollectionQueryInterface {
         $this->sortDirection = SortType::ASC;
         return $this;
     }
@@ -221,8 +210,7 @@ abstract class AbstractCollectionQuery implements CollectionQueryInterface
      *
      * @return CollectionQueryInterface<T>
      */
-    public function desc(): CollectionQueryInterface
-    {
+    public function desc(): CollectionQueryInterface {
         $this->sortDirection = SortType::DESC;
         return $this;
     }

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results;
@@ -27,7 +28,7 @@ class TeamCollection extends Collections\AbstractCollection
     /**
      * @inheritDoc
      */
-    public function query() : CollectionQueryInterface {
+    public function query(): CollectionQueryInterface {
         /** @var TeamQuery<T> $query */
         $query = new TeamQuery($this);
         return $query;

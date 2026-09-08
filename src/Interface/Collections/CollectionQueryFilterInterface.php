@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @author Tomáš Vojík <xvojik00@stud.fit.vutbr.cz>, <vojik@wboy.cz>
  */
@@ -15,5 +17,5 @@ interface CollectionQueryFilterInterface
      *
      * @return CollectionQueryFilterInterface
      */
-    public function apply(CollectionInterface $collection) : CollectionQueryFilterInterface;
+    public function apply(CollectionInterface $collection): CollectionQueryFilterInterface;
 }

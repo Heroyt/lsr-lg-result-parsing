@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results;
@@ -15,5 +16,4 @@ use Lsr\Orm\Model;
  */
 class PlayerQuery extends Collections\AbstractCollectionQuery
 {
-
 }

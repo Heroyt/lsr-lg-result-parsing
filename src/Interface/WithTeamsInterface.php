@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\Interface;
@@ -13,7 +14,6 @@ use Lsr\Orm\Model;
  */
 interface WithTeamsInterface
 {
-
     public int $teamCount {
         get;
     }
@@ -36,14 +36,14 @@ interface WithTeamsInterface
     /**
      * @return TeamCollection<T&Model>
      */
-    public function loadTeams() : TeamCollection;
+    public function loadTeams(): TeamCollection;
 
     /**
      * @param  T  ...$teams
      * @return $this
      */
-    public function addTeam(TeamInterface ...$teams) : static;
+    public function addTeam(TeamInterface ...$teams): static;
 
-    public function saveTeams() : bool;
+    public function saveTeams(): bool;
 
 }

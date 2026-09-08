@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Lsr\Lg\Results\Collections;
 
 use Lsr\Lg\Results\Enums\Comparison;
@@ -13,7 +15,8 @@ class CollectionCompareFilter implements CollectionQueryFilterInterface
         public string     $property,
         public Comparison $comparison,
         public mixed      $value,
-    ) {}
+    ) {
+    }
 
     /**
      * @template M of Model
@@ -23,7 +26,7 @@ class CollectionCompareFilter implements CollectionQueryFilterInterface
      *
      * @return CollectionQueryFilterInterface
      */
-    public function apply(CollectionInterface $collection) : CollectionQueryFilterInterface {
+    public function apply(CollectionInterface $collection): CollectionQueryFilterInterface {
         $remove = [];
         /**
          * @var int $key

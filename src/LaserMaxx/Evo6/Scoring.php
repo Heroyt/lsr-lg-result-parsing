@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx\Evo6;
@@ -37,14 +38,12 @@ class Scoring implements InsertExtendInterface
         public int                $penalty = 0,
         public int                $activity = 0,
         public int                $knockout = 0,
-    )
-    {
+    ) {
     }
 
-    public static function parseRow(Row $row): static
-    {
+    public static function parseRow(Row $row): static {
         return new static(
-        /** @phpstan-ignore cast.int */
+            /** @phpstan-ignore cast.int */
             (int)($row->scoring_death_other ?? 0),
             /** @phpstan-ignore cast.int */
             (int)($row->scoring_hit_other ?? 0),
@@ -92,8 +91,7 @@ class Scoring implements InsertExtendInterface
      *
      * @return void
      */
-    public function addQueryData(array &$data): void
-    {
+    public function addQueryData(array &$data): void {
         $data['scoring_hit_other'] = $this->hitOther;
         $data['scoring_hit_own'] = $this->hitOwn;
         $data['scoring_death_other'] = $this->deathOther;

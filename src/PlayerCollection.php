@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results;
@@ -27,7 +28,7 @@ class PlayerCollection extends Collections\AbstractCollection
     /**
      * @return PlayerQuery<P>
      */
-    public function query() : CollectionQueryInterface {
+    public function query(): CollectionQueryInterface {
         /** @var PlayerQuery<P> $query */
         $query = new PlayerQuery($this);
         return $query;

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx;
@@ -13,7 +14,6 @@ use Lsr\Lg\Results\Interface\Models\PlayerInterface;
  */
 interface LaserMaxxPlayerInterface extends PlayerInterface
 {
-
     public int $shotPoints {
         get;
         set;
@@ -79,10 +79,10 @@ interface LaserMaxxPlayerInterface extends PlayerInterface
         set;
     }
 
-    public function getBonusCount() : int;
+    public function getBonusCount(): int;
 
-    public function getRemainingLives() : int;
+    public function getRemainingLives(): int;
 
-    public function getMines() : int;
+    public function getMines(): int;
 
 }

@@ -1,7 +1,8 @@
 <?php
+
 declare(strict_types=1);
 
-if (!function_exists('lang')) {
+if ( ! function_exists('lang')) {
     /**
      * @param string|null $msg
      * @param string|null $plural
@@ -17,9 +18,8 @@ if (!function_exists('lang')) {
         int     $num = 1,
         ?string $context = null,
         ?string $domain = null,
-        array   $format = []
-    ): string
-    {
+        array   $format = [],
+    ): string {
         // Fallback implementation
         return $msg ?? '';
     }

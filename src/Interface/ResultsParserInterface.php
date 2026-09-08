@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @author Tomáš Vojík <xvojik00@stud.fit.vutbr.cz>, <vojik@wboy.cz>
  */
@@ -21,7 +23,7 @@ interface ResultsParserInterface
      *
      * @return string
      */
-    public static function getFileGlob() : string;
+    public static function getFileGlob(): string;
 
     /**
      * Check if given result file should be parsed by this parser.
@@ -33,7 +35,7 @@ interface ResultsParserInterface
      * @pre File is readable
      *
      */
-    public static function checkFile(string $fileName = '', string $contents = '') : bool;
+    public static function checkFile(string $fileName = '', string $contents = ''): bool;
 
     /**
      * @param  string  $fileName
@@ -41,14 +43,14 @@ interface ResultsParserInterface
      * @return $this
      * @throws FileException
      */
-    public function setFile(string $fileName) : static;
+    public function setFile(string $fileName): static;
 
     /**
      * @param  string  $contents
      *
      * @return $this
      */
-    public function setContents(string $contents) : static;
+    public function setContents(string $contents): static;
 
     /**
      * Set parser source from inline contents while preserving source metadata.
@@ -59,18 +61,18 @@ interface ResultsParserInterface
      *
      * @return $this
      */
-    public function setSource(string $displayPath, string $contents, ?int $mtime = null) : static;
+    public function setSource(string $displayPath, string $contents, ?int $mtime = null): static;
 
-    public function getSourcePath() : string;
+    public function getSourcePath(): string;
 
-    public function getSourceBaseName() : string;
+    public function getSourceBaseName(): string;
 
-    public function getSourceMtime() : ?int;
+    public function getSourceMtime(): ?int;
 
     /**
      * Parse a game results file and return a parsed object
      *
      * @return G
      */
-    public function parse() : GameInterface;
+    public function parse(): GameInterface;
 }

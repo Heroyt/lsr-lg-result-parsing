@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx;
@@ -11,7 +12,6 @@ use Lsr\Orm\Interfaces\InsertExtendInterface;
  */
 class ZombieSettings implements InsertExtendInterface
 {
-
     public function __construct(
         public bool $on = false,
         public int  $lives = 0,
@@ -19,12 +19,13 @@ class ZombieSettings implements InsertExtendInterface
         public int  $infectHits = 0,
         public bool $zombieSpecial = false,
         public int  $zombieTeamNumber = 0,
-    ) {}
+    ) {
+    }
 
     /**
      * @inheritDoc
      */
-    public static function parseRow(Row $row) : ?static {
+    public static function parseRow(Row $row): ?static {
         return new static(
             on              : (bool) $row->zombie_on,
             /** @phpstan-ignore cast.int */
@@ -42,7 +43,7 @@ class ZombieSettings implements InsertExtendInterface
     /**
      * @inheritDoc
      */
-    public function addQueryData(array &$data) : void {
+    public function addQueryData(array &$data): void {
         $data['zombie_on'] = $this->on;
         $data['zombie_lives'] = $this->lives;
         $data['zombie_ammo'] = $this->ammo;

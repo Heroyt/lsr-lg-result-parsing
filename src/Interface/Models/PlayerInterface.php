@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\Interface\Models;
@@ -14,7 +15,6 @@ use Lsr\Lg\Results\Interface\WithGameInterface;
  */
 interface PlayerInterface extends ModelInterface, WithGameInterface
 {
-
     public string $name {
         get;
         set;
@@ -106,30 +106,30 @@ interface PlayerInterface extends ModelInterface, WithGameInterface
         set;
     }
 
-    public function saveHits() : bool;
+    public function saveHits(): bool;
 
     /**
      * @return PlayerHitInterface<static>[]
      */
-    public function loadHits() : array;
+    public function loadHits(): array;
 
     /**
      * @return PlayerHitInterface<static>[]
      */
-    public function getHitsPlayers() : array;
+    public function getHitsPlayers(): array;
 
     /**
      * @param static $player
      * @param int $count
      * @return $this
      */
-    public function addHits(PlayerInterface $player, int $count = 1) : static;
+    public function addHits(PlayerInterface $player, int $count = 1): static;
 
     /**
      * @param static $player
      * @return int
      */
-    public function getHitsPlayer(PlayerInterface $player) : int;
+    public function getHitsPlayer(PlayerInterface $player): int;
 
 
     /**
@@ -144,17 +144,17 @@ interface PlayerInterface extends ModelInterface, WithGameInterface
      *
      * @return int A whole number evaluation on an arbitrary scale (no max or min value).
      */
-    public function calculateSkill() : int;
+    public function calculateSkill(): int;
 
-    public function getKd() : float;
+    public function getKd(): float;
 
-    public function getExpectedAverageHitCount() : float;
+    public function getExpectedAverageHitCount(): float;
 
-    public function getExpectedAverageTeammateHitCount() : float;
+    public function getExpectedAverageTeammateHitCount(): float;
 
     /**
      * @return array<string, float>
      */
-    public function getSkillParts() : array;
+    public function getSkillParts(): array;
 
 }

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx\Evo6;
@@ -8,18 +9,17 @@ use Lsr\Orm\Interfaces\InsertExtendInterface;
 
 final class RespawnSettings implements InsertExtendInterface
 {
-
     public function __construct(
         public int $respawnLives = 0,
-    ) {}
+    ) {
+    }
 
     /**
      * @inheritDoc
      */
-    public static function parseRow(Row $row): static
-    {
+    public static function parseRow(Row $row): static {
         return new static(
-        /** @phpstan-ignore cast.int */
+            /** @phpstan-ignore cast.int */
             respawnLives: (int)$row->respawn_lives,
         );
     }
@@ -27,7 +27,7 @@ final class RespawnSettings implements InsertExtendInterface
     /**
      * @inheritDoc
      */
-    public function addQueryData(array &$data) : void {
+    public function addQueryData(array &$data): void {
         $data['respawn_lives'] = $this->respawnLives;
     }
 }

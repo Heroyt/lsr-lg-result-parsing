@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Lsr\Lg\Results;
 
+use InvalidArgumentException;
 use Lsr\Exceptions\FileException;
 use Lsr\Lg\Results\Exception\ResultsParseException;
 use Lsr\Lg\Results\Interface\Models\GameInterface;
@@ -28,8 +31,8 @@ class ResultsParser
     ) {
         foreach ($this->systems as $system => $parser) {
             /** @phpstan-ignore function.impossibleType */
-            if (!is_subclass_of($parser, ResultsParserInterface::class)) {
-                throw new \InvalidArgumentException('Invalid system settings for "'.$system.'"');
+            if ( ! is_subclass_of($parser, ResultsParserInterface::class)) {
+                throw new InvalidArgumentException('Invalid system settings for "' . $system . '"');
             }
         }
     }
@@ -40,7 +43,7 @@ class ResultsParser
      * @return Game
      * @throws ResultsParseException|FileException
      */
-    public function parse() : GameInterface {
+    public function parse(): GameInterface {
         return $this->findParser()->parse();
     }
 
@@ -48,24 +51,22 @@ class ResultsParser
      * @return Parser
      * @throws ResultsParseException|FileException
      */
-    private function findParser() : ResultsParserInterface {
-        if (!isset($this->parser)) {
+    private function findParser(): ResultsParserInterface {
+        if ( ! isset($this->parser)) {
             foreach ($this->systems as $parser) {
                 if ($parser::checkFile($this->fileName, $this->contents)) {
                     $this->parser = $parser;
-                    if (!empty($this->contents)) {
+                    if ( ! empty($this->contents)) {
                         $this->parser->setSource($this->fileName, $this->contents, $this->sourceMtime);
-                    }
-                    elseif (!empty($this->fileName)) {
+                    } elseif ( ! empty($this->fileName)) {
                         $this->parser->setFile($this->fileName);
-                    }
-                    else {
+                    } else {
                         $this->parser->setContents($this->contents);
                     }
                     return $this->parser;
                 }
             }
-            throw new ResultsParseException('Cannot find parser for given results file: '.$this->fileName);
+            throw new ResultsParseException('Cannot find parser for given results file: ' . $this->fileName);
         }
         return $this->parser;
     }
@@ -74,9 +75,9 @@ class ResultsParser
      * @return $this
      *@throws FileException
      */
-    public function setFile(string $fileName) : ResultsParser {
-        if (!file_exists($fileName) || !is_readable($fileName)) {
-            throw new FileException('File "'.$fileName.'" does not exist or is not readable');
+    public function setFile(string $fileName): ResultsParser {
+        if ( ! file_exists($fileName) || ! is_readable($fileName)) {
+            throw new FileException('File "' . $fileName . '" does not exist or is not readable');
         }
         $this->fileName = $fileName;
         $this->contents = '';
@@ -88,14 +89,14 @@ class ResultsParser
     /**
      * @return $this
      */
-    public function setContents(string $contents) : ResultsParser {
+    public function setContents(string $contents): ResultsParser {
         return $this->setSource('', $contents);
     }
 
     /**
      * @return $this
      */
-    public function setSource(string $displayPath, string $contents, ?int $mtime = null) : ResultsParser {
+    public function setSource(string $displayPath, string $contents, ?int $mtime = null): ResultsParser {
         $this->fileName = $displayPath;
         $this->contents = $contents;
         $this->sourceMtime = $mtime;

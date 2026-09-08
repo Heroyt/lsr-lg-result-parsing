@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Lsr\Lg\Results;
 
 use JsonException;
@@ -22,8 +24,7 @@ trait WithMetadata
      *
      * @return array<string,string|numeric>
      */
-    protected function decodeMetadata(string $encoded): array
-    {
+    protected function decodeMetadata(string $encoded): array {
         $encoded = trim($encoded);
         if ($encoded === '') {
             return [];
@@ -71,13 +72,12 @@ trait WithMetadata
      *
      * @return bool
      */
-    protected function validateMetadata(array $meta, GameInterface $game): bool
-    {
+    protected function validateMetadata(array $meta, GameInterface $game): bool {
         if (empty($meta)) {
             return false;
         }
 
-        if (!empty($meta['hash'])) {
+        if ( ! empty($meta['hash'])) {
             $players = [];
             foreach ($game->players as $player) {
                 $players[(int)$player->vest] = $player->vest . '-' . $player->name;
@@ -89,14 +89,14 @@ trait WithMetadata
                 $game->setMeta($meta);
                 return true;
             }
-            if (!empty($meta['mode']) && is_string($meta['mode'])) {
+            if ( ! empty($meta['mode']) && is_string($meta['mode'])) {
                 // Game modes must match
                 if (strtolower($meta['mode']) !== strtolower($game->modeName)) {
                     return false;
                 }
 
                 // Compare load time with game start time
-                if (!empty($meta['loadTime']) && is_numeric($meta['loadTime'])) {
+                if ( ! empty($meta['loadTime']) && is_numeric($meta['loadTime'])) {
                     $loadTime = (int)$meta['loadTime'];
                     $startTime = $game->start?->getTimestamp() ?? 0;
                     $diff = $startTime - $loadTime;
@@ -127,9 +127,8 @@ trait WithMetadata
      *
      * @return void
      */
-    protected function setMusicModeFromMeta(GameInterface $game, array $meta): void
-    {
-        if (empty($meta['music']) || !is_numeric($meta['music']) || ((int)$meta['music']) < 1) {
+    protected function setMusicModeFromMeta(GameInterface $game, array $meta): void {
+        if (empty($meta['music']) || ! is_numeric($meta['music']) || ((int)$meta['music']) < 1) {
             return;
         }
 
@@ -157,8 +156,7 @@ trait WithMetadata
      *
      * @return void
      */
-    protected function setGroupFromMeta(GameInterface $game, array $meta): void
-    {
+    protected function setGroupFromMeta(GameInterface $game, array $meta): void {
         if (empty($meta['group'])) {
             return;
         }
@@ -177,11 +175,11 @@ trait WithMetadata
         }
 
         // Default to creating a new game group if the group was not found
-        if (!isset($group)) {
+        if ( ! isset($group)) {
             $group = new ($this::GAME_GROUP_CLASS)();
             $group->name = sprintf(
                 'Skupina %s',
-                isset($game->start) ? $game->start->format('d.m.Y H:i') : ''
+                isset($game->start) ? $game->start->format('d.m.Y H:i') : '',
             );
         }
 
@@ -205,26 +203,25 @@ trait WithMetadata
      *
      * @return void
      */
-    protected function setPlayersMeta(GameInterface $game, array $meta): void
-    {
+    protected function setPlayersMeta(GameInterface $game, array $meta): void {
         foreach ($game->players as $player) {
             // Names from game are strictly ASCII
             // If a name contained any non ASCII character, it is coded in the metadata
-            if (!empty($meta['p' . $player->vest . 'n']) && is_string($meta['p' . $player->vest . 'n'])) {
+            if ( ! empty($meta['p' . $player->vest . 'n']) && is_string($meta['p' . $player->vest . 'n'])) {
                 $player->name = $meta['p' . $player->vest . 'n'];
             }
 
             // Check for player's user code
-            if (!empty($meta['p' . $player->vest . 'u'])) {
+            if ( ! empty($meta['p' . $player->vest . 'u'])) {
                 $code = $meta['p' . $player->vest . 'u'];
                 assert(is_string($code));
                 $user = ($this::USER_CLASS)::getByCode($code);
 
                 // Check the public API for user by code
-                if (!isset($user)) {
+                if ( ! isset($user)) {
                     $user = $this->playerProvider->findPublicPlayerByCode($code);
                     try {
-                        if (isset($user) && !$user->save()) {
+                        if (isset($user) && ! $user->save()) {
                             // User found, but the save failed
                             $user = null;
                         }
@@ -255,12 +252,11 @@ trait WithMetadata
      *
      * @return void
      */
-    protected function setTeamsMeta(GameInterface $game, array $meta): void
-    {
+    protected function setTeamsMeta(GameInterface $game, array $meta): void {
         foreach ($game->teams as $team) {
             // Names from game are strictly ASCII
             // If a name contained any non ASCII character, it is coded in the metadata
-            if (!empty($meta['t' . $team->color . 'n']) && (is_string($meta['t' . $team->color . 'n']) || is_numeric($meta['t' . $team->color . 'n']))) {
+            if ( ! empty($meta['t' . $team->color . 'n']) && (is_string($meta['t' . $team->color . 'n']) || is_numeric($meta['t' . $team->color . 'n']))) {
                 $team->name = (string)$meta['t' . $team->color . 'n'];
             }
         }

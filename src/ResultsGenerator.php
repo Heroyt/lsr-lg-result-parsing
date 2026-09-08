@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results;
@@ -25,11 +26,10 @@ class ResultsGenerator
      */
     public function __construct(
         protected readonly array $systems,
-    )
-    {
+    ) {
         foreach ($this->systems as $system => $parser) {
             /** @phpstan-ignore function.impossibleType */
-            if (!is_subclass_of($parser, ResultsGeneratorInterface::class)) {
+            if ( ! is_subclass_of($parser, ResultsGeneratorInterface::class)) {
                 throw new InvalidArgumentException('Invalid system settings for "' . $system . '"');
             }
         }
@@ -40,8 +40,7 @@ class ResultsGenerator
      * @param Game $game
      * @return void
      */
-    public function setGame(GameInterface $game): void
-    {
+    public function setGame(GameInterface $game): void {
         $this->game = $game;
         $this->generator = null;
     }
@@ -51,8 +50,7 @@ class ResultsGenerator
      *
      * @return string
      */
-    public function generate(): string
-    {
+    public function generate(): string {
         if ($this->game === null) {
             throw new RuntimeException('Game not set');
         }
@@ -63,9 +61,8 @@ class ResultsGenerator
      * Find appropriate generator for the set game
      * @return TGenerator
      */
-    protected function findGenerator(): ResultsGeneratorInterface
-    {
-        if (!isset($this->generator)) {
+    protected function findGenerator(): ResultsGeneratorInterface {
+        if ( ! isset($this->generator)) {
             if ($this->game === null) {
                 throw new RuntimeException('Game not set');
             }
@@ -88,8 +85,7 @@ class ResultsGenerator
      * @param non-empty-string $filename
      * @return bool
      */
-    public function generateToFile(string $filename): bool
-    {
+    public function generateToFile(string $filename): bool {
         if ($this->game === null) {
             throw new RuntimeException('Game not set');
         }

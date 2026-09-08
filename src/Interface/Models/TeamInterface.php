@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\Interface\Models;
@@ -15,7 +16,6 @@ use Lsr\Lg\Results\Interface\WithPlayersInterface;
  */
 interface TeamInterface extends WithPlayersInterface, WithGameInterface, JsonSerializable, ModelInterface
 {
-
     public int $color {
         get;
         set;

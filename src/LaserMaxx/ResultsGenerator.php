@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx;
 
+use JsonException;
 use Lsr\Helpers\Tools\Strings;
 use Lsr\Lg\Results\AbstractResultsGenerator;
 use Lsr\Lg\Results\LaserMaxx\Evo6\Evo6GameInterface;
@@ -19,9 +21,9 @@ abstract class ResultsGenerator extends AbstractResultsGenerator
     /**
      * @param Game $game
      * @return string
-     * @throws \JsonException
+     * @throws JsonException
      */
-    public function getGroup(LaserMaxxGameInterface $game) : string {
+    public function getGroup(LaserMaxxGameInterface $game): string {
         $meta = [
             'music'    => $game->music?->id,
             'mode'     => $game->modeName,
@@ -38,23 +40,23 @@ abstract class ResultsGenerator extends AbstractResultsGenerator
             $vest = $player->vest;
             $asciiName = substr($this->escapeName($player->name), 0, 12);
             if ($player->name !== $asciiName) {
-                $meta['p'.$vest.'n'] = $player->name;
+                $meta['p' . $vest . 'n'] = $player->name;
             }
             if ($player->user !== null) {
-                $meta['p'.$vest.'u'] = $player->user->getCode();
+                $meta['p' . $vest . 'u'] = $player->user->getCode();
             }
-            $hashData[(int) $vest] = $vest.'-'.$asciiName;
+            $hashData[(int) $vest] = $vest . '-' . $asciiName;
         }
 
         foreach ($game->teams as $team) {
             $asciiName = $this->escapeName($team->name);
             if ($team->name !== $asciiName) {
-                $meta['t'.$team->color.'n'] = $team->name;
+                $meta['t' . $team->color . 'n'] = $team->name;
             }
         }
 
         ksort($hashData);
-        $meta['hash'] = md5($meta['mode'].';'.implode(';', $hashData));
+        $meta['hash'] = md5($meta['mode'] . ';' . implode(';', $hashData));
 
         if ($game->music !== null) {
             $meta['music'] = $game->music->id;
@@ -66,15 +68,13 @@ abstract class ResultsGenerator extends AbstractResultsGenerator
             $metaString = gzdeflate($metaString, 9);
             if (is_string($metaString)) {
                 $metaString = base64_encode($metaString);
-            }
-            else {
+            } else {
                 $metaString = '';
             }
-        }
-        else {
+        } else {
             $metaString = '';
         }
-        return 'GROUP{,'.$metaString.($game instanceof Evo6GameInterface ? ',2' : '').'}#';
+        return 'GROUP{,' . $metaString . ($game instanceof Evo6GameInterface ? ',2' : '') . '}#';
     }
 
     /**
@@ -83,7 +83,7 @@ abstract class ResultsGenerator extends AbstractResultsGenerator
      * @param  string  $name
      * @return string
      */
-    protected function escapeName(string $name) : string {
+    protected function escapeName(string $name): string {
         // Remove UTF-8 characters
         $name = Strings::toAscii($name);
         // Remove key characters
@@ -100,7 +100,7 @@ abstract class ResultsGenerator extends AbstractResultsGenerator
                 ']',
                 '[',
             ],
-            $name
+            $name,
         );
     }
 
@@ -108,7 +108,7 @@ abstract class ResultsGenerator extends AbstractResultsGenerator
      * @param Game $game
      * @return string
      */
-    public function getTeam(LaserMaxxGameInterface $game) : string {
+    public function getTeam(LaserMaxxGameInterface $game): string {
         $teams = [];
         foreach ($game->teams as $team) {
             $teams[] = sprintf(
@@ -125,14 +125,14 @@ abstract class ResultsGenerator extends AbstractResultsGenerator
      * @param Game $game
      * @return string
      */
-    public function getHits(LaserMaxxGameInterface $game) : string {
+    public function getHits(LaserMaxxGameInterface $game): string {
         $hits = [];
         foreach ($game->players as $player) {
-            $hit = 'HITS{'.$player->vest;
+            $hit = 'HITS{' . $player->vest;
             foreach ($game->players as $player2) {
-                $hit .= ','.$player->getHitsPlayer($player2);
+                $hit .= ',' . $player->getHitsPlayer($player2);
             }
-            $hits[] = $hit.'}#';
+            $hits[] = $hit . '}#';
         }
         return implode("\n", $hits);
     }

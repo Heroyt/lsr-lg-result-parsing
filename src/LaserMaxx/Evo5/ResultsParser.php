@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\LaserMaxx\Evo5;
@@ -41,8 +42,7 @@ abstract class ResultsParser extends AbstractResultsParser
     /**
      * @inheritDoc
      */
-    public static function getFileGlob(): string
-    {
+    public static function getFileGlob(): string {
         return '*.game';
     }
 
@@ -52,8 +52,7 @@ abstract class ResultsParser extends AbstractResultsParser
      *
      * @inheritDoc
      */
-    public static function checkFile(string $fileName = '', string $contents = ''): bool
-    {
+    public static function checkFile(string $fileName = '', string $contents = ''): bool {
         if (empty($fileName) && empty($contents)) {
             return false;
         }
@@ -66,7 +65,7 @@ abstract class ResultsParser extends AbstractResultsParser
 
             $contents = file_get_contents($fileName);
         }
-        if (!$contents) {
+        if ( ! $contents) {
             return false;
         }
         return (bool)preg_match('/SITE{.*EVO-5 MAXX}#/', $contents);
@@ -79,8 +78,7 @@ abstract class ResultsParser extends AbstractResultsParser
      * @throws JsonException
      * @throws ResultsParseException
      */
-    public function parse(): Evo5GameInterface
-    {
+    public function parse(): Evo5GameInterface {
         /** @var Game $game */
         $game = new ($this->gameClass);
 
@@ -120,17 +118,17 @@ abstract class ResultsParser extends AbstractResultsParser
                 case 'SITE':
                     if ($args[2] !== 'EVO-5 MAXX') {
                         throw new ResultsParseException(
-                            'Invalid results system type. - ' . $title . ': ' . json_encode($args, JSON_THROW_ON_ERROR)
+                            'Invalid results system type. - ' . $title . ': ' . json_encode($args, JSON_THROW_ON_ERROR),
                         );
                     }
                     break;
 
-                // GAME contains general game information
-                // - game number
-                // - ???
-                // - Start datetime (when the "Start game" button was pressed)
-                // - Finish datetime (when the results are downloaded)
-                // - Player count
+                    // GAME contains general game information
+                    // - game number
+                    // - ???
+                    // - Start datetime (when the "Start game" button was pressed)
+                    // - Finish datetime (when the results are downloaded)
+                    // - Player count
                 case 'GAME':
                     if ($argsCount !== 5) {
                         throw new ResultsParseException('Invalid argument count in GAME');
@@ -153,13 +151,13 @@ abstract class ResultsParser extends AbstractResultsParser
                     }
                     break;
 
-                // TIMING contains all game settings regarding game times
-                // - Start time [s]
-                // - Play time [min]
-                // - End time [s]
-                // - Play start time [datetime]
-                // - Play end time [datetime]
-                // - End time [datetime] (Real end - after the play ended and after end time)
+                    // TIMING contains all game settings regarding game times
+                    // - Start time [s]
+                    // - Play time [min]
+                    // - End time [s]
+                    // - Play start time [datetime]
+                    // - Play end time [datetime]
+                    // - End time [datetime] (Real end - after the play ended and after end time)
                 case 'TIMING':
                     if ($argsCount !== 6 && $argsCount !== 5) {
                         throw new ResultsParseException('Invalid argument count in TIMING');
@@ -167,7 +165,7 @@ abstract class ResultsParser extends AbstractResultsParser
                     $game->timing = new Timing(
                         before: (int)$args[0],
                         gameLength: (int)$args[1],
-                        after: (int)$args[2]
+                        after: (int)$args[2],
                     );
                     $dateStart = $args[3];
                     if ($dateStart !== $this::EMPTY_DATE) {
@@ -198,12 +196,12 @@ abstract class ResultsParser extends AbstractResultsParser
                     }
                     break;
 
-                // STYLE contains game mode information
-                // - Game mode's name
-                // - Game mode's description
-                // - Team (1) / Solo (0) game type
-                // - Play length [min]
-                // - ??
+                    // STYLE contains game mode information
+                    // - Game mode's name
+                    // - Game mode's description
+                    // - Team (1) / Solo (0) game type
+                    // - Play length [min]
+                    // - ??
                 case 'STYLE':
                     if ($argsCount !== 5 && $argsCount !== 4) {
                         throw new ResultsParseException('Invalid argument count in STYLE');
@@ -214,12 +212,12 @@ abstract class ResultsParser extends AbstractResultsParser
                     $game->gameType = $type;
                     break;
 
-                // STYLEX contains additional game mode settings
-                // [0] Respawn time [s]
-                // [1] Starting ammo
-                // [2] Starting lives
-                // [3] High-score
-                // [4] ???
+                    // STYLEX contains additional game mode settings
+                    // [0] Respawn time [s]
+                    // [1] Starting ammo
+                    // [2] Starting lives
+                    // [3] High-score
+                    // [4] ???
                 case 'STYLEX':
                     if ($argsCount < 3) {
                         throw new ResultsParseException('Invalid argument count in STYLE');
@@ -229,65 +227,65 @@ abstract class ResultsParser extends AbstractResultsParser
                     $game->lives = (int)$args[2];
                     break;
 
-                // STYLELEDS contains lightning settings
-                // - 11 unknown arguments
+                    // STYLELEDS contains lightning settings
+                    // - 11 unknown arguments
                 case 'STYLELEDS':
                     break;
-                // STYLEFLAGS
-                // [0] Force lasers off
-                // [1] Two trigger shooting
-                // [2] Pack sounds
-                // [3] Voice coach
-                // [4] Vibrations
-                // [5] Anti-stalking
-                // [6] Always blast shots
-                // [7] Allow hits by teammates
-                // [8] Do NOT show originator of hits
-                // [9] Flash when hit
-                // [10] Double laser blast shots
-                // [11] Show remaining play time
-                // [12] SWAT laser?
-                // [13] SWAT light
-                // [14] Front sensor
-                // [15] Gun sensor
-                // [16] Back sensor
-                // [17] Shoulder sensor
-                // [18] ???
-                // [19] ???
-                // [20] Display on during game
-                // [21] Dimmed LEDs in game
-                // [22] ???
-                // [23] Dimmed LEDs when armed
-                // [24] ???
-                // [25] Show special packs when armed
-                // [26] Ammo clips (0 = off)
+                    // STYLEFLAGS
+                    // [0] Force lasers off
+                    // [1] Two trigger shooting
+                    // [2] Pack sounds
+                    // [3] Voice coach
+                    // [4] Vibrations
+                    // [5] Anti-stalking
+                    // [6] Always blast shots
+                    // [7] Allow hits by teammates
+                    // [8] Do NOT show originator of hits
+                    // [9] Flash when hit
+                    // [10] Double laser blast shots
+                    // [11] Show remaining play time
+                    // [12] SWAT laser?
+                    // [13] SWAT light
+                    // [14] Front sensor
+                    // [15] Gun sensor
+                    // [16] Back sensor
+                    // [17] Shoulder sensor
+                    // [18] ???
+                    // [19] ???
+                    // [20] Display on during game
+                    // [21] Dimmed LEDs in game
+                    // [22] ???
+                    // [23] Dimmed LEDs when armed
+                    // [24] ???
+                    // [25] Show special packs when armed
+                    // [26] Ammo clips (0 = off)
                 case 'STYLEFLAGS':
                     $game->antiStalking = ((int)($args[5] ?? 0)) !== 0;
                     $game->blastShots = ((int)($args[6] ?? 0)) !== 0;
                     $game->allowFriendlyFire = ((int)($args[7] ?? 0)) !== 0;
                     break;
-                // STYLESOUNDS
-                // - ???
+                    // STYLESOUNDS
+                    // - ???
                 case 'STYLESOUNDS':
                     break;
 
-                // SCORING contains score settings
-                // [0] Death enemy
-                // [1] Hit enemy
-                // [2] Death teammate
-                // [3] Hit teammate
-                // [4] Death from pod
-                // [5] Score per shot
-                // [6] Score for Machine gun
-                // [7] Score for Invisibility
-                // [8] Score for Agent
-                // [9] Score for Shield
-                // [10] Highscore
-                // [11] Accuracy bonus (0 = off, 1 = Accuracy factor, 2 = Accuracy threshold)
-                // [12] Accuracy threshold
-                // [13] Accuracy threshold bonus
-                // [14] Encouragement bonus (0 = off, 1 = Float to 100, 2 = all players get bonus)
-                // [15] Encouragement bonus for all
+                    // SCORING contains score settings
+                    // [0] Death enemy
+                    // [1] Hit enemy
+                    // [2] Death teammate
+                    // [3] Hit teammate
+                    // [4] Death from pod
+                    // [5] Score per shot
+                    // [6] Score for Machine gun
+                    // [7] Score for Invisibility
+                    // [8] Score for Agent
+                    // [9] Score for Shield
+                    // [10] Highscore
+                    // [11] Accuracy bonus (0 = off, 1 = Accuracy factor, 2 = Accuracy threshold)
+                    // [12] Accuracy threshold
+                    // [13] Accuracy threshold bonus
+                    // [14] Encouragement bonus (0 = off, 1 = Float to 100, 2 = all players get bonus)
+                    // [15] Encouragement bonus for all
                 case 'SCORING':
                     if ($argsCount !== 16 && $argsCount !== 14) {
                         throw new ResultsParseException('Invalid argument count in SCORING');
@@ -310,27 +308,27 @@ abstract class ResultsParser extends AbstractResultsParser
                     );
                     break;
 
-                // ENVIRONMENT contains sound and effects settings
-                // - 5 unknown arguments
-                // - Play music file
-                // - 5 unknown arguments
+                    // ENVIRONMENT contains sound and effects settings
+                    // - 5 unknown arguments
+                    // - Play music file
+                    // - 5 unknown arguments
                 case 'ENVIRONMENT':
                     break;
-                // VIPSTYLE contains special mode settings
-                // [0] On/Off - compatibility???
-                // [1] VIP lives
-                // [2] VIP ammo
-                // [3] Bazooka on/off
-                // [4] VIP LEDs
-                // [5] When a VIP is killed, kill the whole team
-                // [6] Points for VIP hit
+                    // VIPSTYLE contains special mode settings
+                    // [0] On/Off - compatibility???
+                    // [1] VIP lives
+                    // [2] VIP ammo
+                    // [3] Bazooka on/off
+                    // [4] VIP LEDs
+                    // [5] When a VIP is killed, kill the whole team
+                    // [6] Points for VIP hit
                 case 'VIPSTYLE':
                     if ($argsCount < 7) {
                         throw new ResultsParseException('Invalid argument count in VIPSTYLE');
                     }
                     $hitType = match (true) {
                         ((int)$args[3]) !== 0 => HitType::BAZOOKA,
-                        default => HitType::NORMAL
+                        default => HitType::NORMAL,
                     };
                     $game->vipSettings = new VipSettings(
                         on: ((int)$args[0]) !== 0,
@@ -341,13 +339,13 @@ abstract class ResultsParser extends AbstractResultsParser
                         hitType: $hitType,
                     );
                     break;
-                // VAMPIRESTYLE contains special mode settings (Zombies)
-                // [0] On/Off - compatibility???
-                // [1] Zombies are special players
-                // [2] Zombie team
-                // [3] Zombie lives
-                // [4] Zombie ammo
-                // [5] Infect after (value+1: 0 = 1 hit, 1 = 2 hits,...)
+                    // VAMPIRESTYLE contains special mode settings (Zombies)
+                    // [0] On/Off - compatibility???
+                    // [1] Zombies are special players
+                    // [2] Zombie team
+                    // [3] Zombie lives
+                    // [4] Zombie ammo
+                    // [5] Infect after (value+1: 0 = 1 hit, 1 = 2 hits,...)
                 case 'VAMPIRESTYLE':
                     $game->zombieSettings = new ZombieSettings(
                         on: ((int)$args[0]) !== 0,
@@ -355,25 +353,25 @@ abstract class ResultsParser extends AbstractResultsParser
                         ammo: (int)$args[4],
                         infectHits: ((int)$args[5]) + 1,
                         zombieSpecial: ((int)$args[1]) !== 0,
-                        zombieTeamNumber: (int)$args[2]
+                        zombieTeamNumber: (int)$args[2],
                     );
                     break;
-                // SWITCHSTYLE contains special mode settings - Barvičky
-                // [0] ON / OFF
-                // [1] Number of hits before switch
+                    // SWITCHSTYLE contains special mode settings - Barvičky
+                    // [0] ON / OFF
+                    // [1] Number of hits before switch
                 case 'SWITCHSTYLE':
                     $game->switchOn = ((int)($args[0] ?? 0)) !== 0;
                     $game->switchLives = (int)($args[1] ?? 2);
                     break;
-                // ASSISTEDSTYLE contains special mode settings
-                // [0] ON / OFF
-                // [1] Blast shots
-                // [2] Double hits on/off
-                // [3] Ignore hits from teammates
-                // [4] Allow one trigger shooting
-                // [5] Change respawn
-                // [6] Respawn time
-                // [7] Ignore team hits scoring
+                    // ASSISTEDSTYLE contains special mode settings
+                    // [0] ON / OFF
+                    // [1] Blast shots
+                    // [2] Double hits on/off
+                    // [3] Ignore hits from teammates
+                    // [4] Allow one trigger shooting
+                    // [5] Change respawn
+                    // [6] Respawn time
+                    // [7] Ignore team hits scoring
                 case 'ASSISTEDSTYLE':
                     // HITSTREAKSTYLE contains special mode settings
                     // [0] ON / OFF
@@ -396,37 +394,37 @@ abstract class ResultsParser extends AbstractResultsParser
                     // - ON / OFF
                 case 'TERMINATESTYLE':
                     // MINESTYLE contains pods settings
-                // [0] Pod number
-                // [1] ???
-                // [2] Settings ID
-                // [3] Team number (6 = all)
-                // [4] Pod name
+                    // [0] Pod number
+                    // [1] ???
+                    // [2] Settings ID
+                    // [3] Team number (6 = all)
+                    // [4] Pod name
                 case 'MINESTYLE':
                     break;
-                // GROUP contains additional game notes
-                // [0] Game title
-                // [1] Game note (meta data)
+                    // GROUP contains additional game notes
+                    // [0] Game title
+                    // [1] Game note (meta data)
                 case 'GROUP':
                     if ($argsCount !== 2) {
                         throw new ResultsParseException(
                             'Invalid argument count in GROUP - ' . $argsCount . ' ' . json_encode(
                                 $args,
-                                JSON_THROW_ON_ERROR
-                            )
+                                JSON_THROW_ON_ERROR,
+                            ),
                         );
                     }
                     // Parse metadata
                     $meta = $this->decodeMetadata($args[1]);
                     break;
 
-                // PACK contains information about vest settings
-                // [0] Vest number
-                // [1] Player name
-                // [2] Team number
-                // [3] ???
-                // [4] Special (VIP)
-                // [5] One trigger shooting
-                // [6] ???
+                    // PACK contains information about vest settings
+                    // [0] Vest number
+                    // [1] Player name
+                    // [2] Team number
+                    // [3] ???
+                    // [4] Special (VIP)
+                    // [5] One trigger shooting
+                    // [6] ???
                 case 'PACK':
                     if ($argsCount !== 4 && $argsCount !== 7) {
                         throw new ResultsParseException('Invalid argument count in PACK');
@@ -442,10 +440,10 @@ abstract class ResultsParser extends AbstractResultsParser
                     $player->vip = $args[4] === '1';
                     break;
 
-                // TEAM contains team info
-                // [0] Team number
-                // [1] Team name
-                // [2] Player count
+                    // TEAM contains team info
+                    // [0] Team number
+                    // [1] Team name
+                    // [2] Player count
                 case 'TEAM':
                     if ($argsCount !== 3) {
                         throw new ResultsParseException('Invalid argument count in TEAM');
@@ -459,27 +457,27 @@ abstract class ResultsParser extends AbstractResultsParser
                     $team->playerCount = (int)$args[2];
                     break;
 
-                // PACKX contains player's results
-                // [0] Vest number
-                // [1] Score
-                // [2] Shots
-                // [3] Hits
-                // [4] Deaths
-                // [5] Position
-                // [6] Lasermaxx results link
-                // [7] Activity (0 - compatibility?)
+                    // PACKX contains player's results
+                    // [0] Vest number
+                    // [1] Score
+                    // [2] Shots
+                    // [3] Hits
+                    // [4] Deaths
+                    // [5] Position
+                    // [6] Lasermaxx results link
+                    // [7] Activity (0 - compatibility?)
                 case 'PACKX':
                     if ($argsCount !== 7 && $argsCount !== 8) {
                         throw new ResultsParseException('Invalid argument count in PACKX');
                     }
                     /** @var Player|null $player */
                     $player = $game->players->get((int)$args[0]);
-                    if (!isset($player)) {
+                    if ( ! isset($player)) {
                         throw new ResultsParseException(
                             'Cannot find Player - ' . json_encode(
                                 $args[0],
-                                JSON_THROW_ON_ERROR
-                            ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents
+                                JSON_THROW_ON_ERROR,
+                            ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents,
                         );
                     }
                     $player->score = (int)$args[1];
@@ -490,42 +488,42 @@ abstract class ResultsParser extends AbstractResultsParser
                     $player->myLasermaxx = $args[6];
                     break;
 
-                // PACKY contains player's additional results
-                // [0] Vest number
-                // [1] Score for shots
-                // [2] Score for accuracy
-                // [3] Score for powers
-                // [4] Score for pod deaths
-                // [5] Ammo remaining
-                // [6] Accuracy
-                // [7] Pod deaths
-                // [8] Agent
-                // [9] Invisibility
-                // [10] Machine gun
-                // [11] Shield
-                // [12] Enemy hits
-                // [13] Teammate hits
-                // [14] Enemy deaths
-                // [15] Teammate deaths
-                // [16] Lives
-                // [17] Time left (in seconds)
-                // [18] Score for hits and deaths
-                // [19] Score for VIP hits
-                // [20] VIP Hits
-                // [21] Score for activity
-                // [22] Score for encouragement
+                    // PACKY contains player's additional results
+                    // [0] Vest number
+                    // [1] Score for shots
+                    // [2] Score for accuracy
+                    // [3] Score for powers
+                    // [4] Score for pod deaths
+                    // [5] Ammo remaining
+                    // [6] Accuracy
+                    // [7] Pod deaths
+                    // [8] Agent
+                    // [9] Invisibility
+                    // [10] Machine gun
+                    // [11] Shield
+                    // [12] Enemy hits
+                    // [13] Teammate hits
+                    // [14] Enemy deaths
+                    // [15] Teammate deaths
+                    // [16] Lives
+                    // [17] Time left (in seconds)
+                    // [18] Score for hits and deaths
+                    // [19] Score for VIP hits
+                    // [20] VIP Hits
+                    // [21] Score for activity
+                    // [22] Score for encouragement
                 case 'PACKY':
                     if ($argsCount !== 16 && $argsCount !== 22 && $argsCount !== 23) {
                         throw new ResultsParseException('Invalid argument count in PACKY');
                     }
                     /** @var Player|null $player */
                     $player = $game->players->get((int)$args[0]);
-                    if (!isset($player)) {
+                    if ( ! isset($player)) {
                         throw new ResultsParseException(
                             'Cannot find Player - ' . json_encode(
                                 $args[0],
-                                JSON_THROW_ON_ERROR
-                            ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents
+                                JSON_THROW_ON_ERROR,
+                            ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents,
                         );
                     }
                     $player->shotPoints = (int)($args[1] ?? 0);
@@ -552,43 +550,43 @@ abstract class ResultsParser extends AbstractResultsParser
                     $player->scoreVip = (int)($args[19] ?? 0);
                     break;
 
-                // TEAMX contains information about team's score
-                // [0] Team number
-                // [1] Score
-                // [2] Position
+                    // TEAMX contains information about team's score
+                    // [0] Team number
+                    // [1] Score
+                    // [2] Position
                 case 'TEAMX':
                     if ($argsCount !== 3) {
                         throw new ResultsParseException('Invalid argument count in TEAMX');
                     }
                     /** @var Team|null $team */
                     $team = $game->teams->get((int)$args[0]);
-                    if (!isset($team)) {
+                    if ( ! isset($team)) {
                         throw new ResultsParseException(
                             'Cannot find Team - ' . json_encode(
                                 $args[0],
-                                JSON_THROW_ON_ERROR
-                            ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents
+                                JSON_THROW_ON_ERROR,
+                            ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents,
                         );
                     }
                     $team->score = (int)$args[1];
                     $team->position = (int)$args[2];
                     break;
 
-                // HITS contain information about individual hits between players
-                // [0] Vest number
-                // [1...] X (X > 0) values for each player indicating how many times did a player with "Vest number" hit that player
+                    // HITS contain information about individual hits between players
+                    // [0] Vest number
+                    // [1...] X (X > 0) values for each player indicating how many times did a player with "Vest number" hit that player
                 case 'HITS':
                     if ($argsCount < 2) {
                         throw new ResultsParseException('Invalid argument count in HITS');
                     }
                     /** @var Player|null $player */
                     $player = $game->players->get((int)$args[0]);
-                    if (!isset($player)) {
+                    if ( ! isset($player)) {
                         throw new ResultsParseException(
                             'Cannot find Player - ' . json_encode(
                                 $args[0],
-                                JSON_THROW_ON_ERROR
-                            ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents
+                                JSON_THROW_ON_ERROR,
+                            ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents,
                         );
                     }
                     foreach ($game->players as $player2) {
@@ -596,7 +594,7 @@ abstract class ResultsParser extends AbstractResultsParser
                     }
                     break;
 
-                // GAMECLONES contain information about cloned games
+                    // GAMECLONES contain information about cloned games
                 case 'GAMECLONES':
                     // TODO: Detect clones and deal with them
                     break;
@@ -646,8 +644,7 @@ abstract class ResultsParser extends AbstractResultsParser
      *
      * @return string[] Separated and trimmed arguments, not type-casted
      */
-    private function getArgs(string $args): array
-    {
+    private function getArgs(string $args): array {
         return array_map('trim', explode(',', $args));
     }
 }

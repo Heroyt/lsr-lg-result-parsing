@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\Lg\Results\Interface;
@@ -15,7 +16,6 @@ use Lsr\Orm\Model;
  */
 interface WithPlayersInterface
 {
-
     public int $playerCount {
         get;
         set;
@@ -39,19 +39,19 @@ interface WithPlayersInterface
     /**
      * @return PlayerCollection<P&Model>
      */
-    public function loadPlayers() : PlayerCollection;
+    public function loadPlayers(): PlayerCollection;
 
-    public function getMinScore() : int;
+    public function getMinScore(): int;
 
-    public function getMaxScore() : int;
+    public function getMaxScore(): int;
 
     /**
      * @param  P  ...$players
      * @return $this
      */
-    public function addPlayer(PlayerInterface ...$players) : static;
+    public function addPlayer(PlayerInterface ...$players): static;
 
-    public function savePlayers() : bool;
+    public function savePlayers(): bool;
 
 
 }

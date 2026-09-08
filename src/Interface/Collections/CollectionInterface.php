@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @author Tomáš Vojík <xvojik00@stud.fit.vutbr.cz>, <vojik@wboy.cz>
  */
@@ -26,19 +28,19 @@ interface CollectionInterface extends ArrayAccess, JsonSerializable, Countable, 
      *
      * @return CollectionInterface<T>
      */
-    public static function fromArray(array $array) : CollectionInterface;
+    public static function fromArray(array $array): CollectionInterface;
 
     /**
      * Get all collection's data as an array
      *
      * @return T[]
      */
-    public function getAll() : array;
+    public function getAll(): array;
 
     /**
      * @return CollectionQueryInterface<T>
      */
-    public function query() : CollectionQueryInterface;
+    public function query(): CollectionQueryInterface;
 
     /**
      * Checks whether the given model already exists in collection
@@ -47,14 +49,14 @@ interface CollectionInterface extends ArrayAccess, JsonSerializable, Countable, 
      *
      * @return bool
      */
-    public function contains(Model $model) : bool;
+    public function contains(Model $model): bool;
 
     /**
      * Get collection's model type
      *
      * @return class-string<T>
      */
-    public function getType() : string;
+    public function getType(): string;
 
     /**
      * Sort collection's data using a callback function
@@ -63,5 +65,5 @@ interface CollectionInterface extends ArrayAccess, JsonSerializable, Countable, 
      *
      * @return CollectionInterface<T>
      */
-    public function sort(callable $callback) : CollectionInterface;
+    public function sort(callable $callback): CollectionInterface;
 }

@@ -34,13 +34,13 @@ interface GameModeInterface extends ModelInterface
      * @return bool
      * @phpstan-assert-if-true TeamGameModeInterface $this
      */
-    public function isTeam() : bool;
+    public function isTeam(): bool;
 
     /**
      * @return bool
      * @phpstan-assert-if-true SoloGameModeInterface $this
      */
-    public function isSolo() : bool;
+    public function isSolo(): bool;
 
     /**
      * @template Player of PlayerInterface
@@ -50,7 +50,7 @@ interface GameModeInterface extends ModelInterface
      * @param Game $game
      * @return void
      */
-    public function recalculateScores(GameInterface $game) : void;
+    public function recalculateScores(GameInterface $game): void;
 
     /**
      * @template Player of PlayerInterface
@@ -60,7 +60,7 @@ interface GameModeInterface extends ModelInterface
      * @param Game $game
      * @return void
      */
-    public function reorderGame(GameInterface $game) : void;
+    public function reorderGame(GameInterface $game): void;
 
-    public function getName() : string;
+    public function getName(): string;
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @author Tomáš Vojík <xvojik00@stud.fit.vutbr.cz>, <vojik@wboy.cz>
  */
@@ -19,20 +21,18 @@ class CollectionQueryFilter implements CollectionQueryFilterInterface
     public function __construct(
         public string $name,
         public array  $values = [],
-        public bool   $method = false
-    )
-    {
+        public bool   $method = false,
+    ) {
     }
 
-    public function apply(CollectionInterface $collection): CollectionQueryFilterInterface
-    {
+    public function apply(CollectionInterface $collection): CollectionQueryFilterInterface {
         $remove = [];
         foreach ($collection as $key => $model) {
             $modelValues = $this->method ? $model->{$this->name}() : $model->{$this->name};
             $filter = is_array($modelValues) ?
-                array_all($modelValues, fn($value) => in_array($value, $this->values, false))
+                array_all($modelValues, fn ($value) => in_array($value, $this->values, false))
                 : in_array($modelValues, $this->values, false);
-            if (!$filter) {
+            if ( ! $filter) {
                 $remove[] = $key;
             }
         }
