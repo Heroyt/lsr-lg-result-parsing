@@ -40,7 +40,7 @@
     "php": "^8.4",
     "lsr/helpers": "^0.3.0",
     "lsr/laser-liga-api": "^0.1",
-    "lsr/orm": "^0.3.7",
+    "lsr/orm": "^0.3.7 || ^0.4",
     "ext-zlib": "*",
     "lsr/logging": "^0.3.0"
   },
