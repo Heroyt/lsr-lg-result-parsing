@@ -12,12 +12,12 @@ interface TeamGameModeInterface
     public function getSoloAlternative(): string;
 
     /**
-     * @template Team of TeamInterface
-     * @template Player of PlayerInterface
+     * @template Team of TeamInterface<*, *>
+     * @template Player of PlayerInterface<*, *, *>
      * @template Meta of array<string, mixed>
      * @template Game of GameInterface<Team, Player, Meta>
      * @param Game $game
-     * @return Team|null
+     * @return Player|Team|null
      */
     public function getWin(GameInterface $game): PlayerInterface|TeamInterface|null;
 
