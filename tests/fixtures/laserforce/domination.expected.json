@@ -1,0 +1,151 @@
+{
+ "mode": "Domination 1",
+ "type": 7,
+ "start": "20220610181927",
+ "plannedMs": 720000,
+ "penalty": -1000,
+ "endMs": 720014,
+ "solo": false,
+ "playerCount": 3,
+ "targetCount": 6,
+ "eventCount": 1030,
+ "eventCodes": {
+  "0100": 1,
+  "0101": 1,
+  "0201": 758,
+  "0205": 44,
+  "0206": 150,
+  "0300": 7,
+  "0306": 3,
+  "0400": 10,
+  "0402": 10,
+  "0404": 4,
+  "0405": 4,
+  "0900": 5,
+  "0B00": 33
+ },
+ "rounds": 0,
+ "teams": {
+  "0": {
+   "name": "Red Team",
+   "colour": 1,
+   "players": 1,
+   "score": 3904
+  },
+  "3": {
+   "name": "Blue Team",
+   "colour": 4,
+   "players": 1,
+   "score": 59873
+  },
+  "4": {
+   "name": "Pink Team",
+   "colour": 9,
+   "players": 1,
+   "score": 15570
+  }
+ },
+ "players": {
+  "#gFOJr": {
+   "name": "Čeněk",
+   "team": 3,
+   "category": 0,
+   "startLevel": 0,
+   "score": 59873,
+   "shots": 539,
+   "hits": 87,
+   "deaths": 63,
+   "hitsOwn": 0,
+   "hitsOther": 87,
+   "deathsOwn": 0,
+   "deathsOther": 63,
+   "accuracy": 16,
+   "rockets": 3,
+   "rocketTargets": 4,
+   "machineGun": 4,
+   "invincibility": 4,
+   "nukeStart": 2,
+   "nuke": 2,
+   "beacons": 15,
+   "hitPlayers": {
+    "Žofie": 37,
+    "Řehoř": 50
+   }
+  },
+  "#wfInh": {
+   "name": "Žofie",
+   "team": 0,
+   "category": 0,
+   "startLevel": 0,
+   "score": 3904,
+   "shots": 103,
+   "hits": 35,
+   "deaths": 69,
+   "hitsOwn": 0,
+   "hitsOther": 35,
+   "deathsOwn": 0,
+   "deathsOther": 69,
+   "accuracy": 34,
+   "rocketDeaths": 3,
+   "rocketTargets": 2,
+   "machineGun": 2,
+   "invincibility": 2,
+   "beacons": 4,
+   "hitPlayers": {
+    "Čeněk": 20,
+    "Řehoř": 15
+   }
+  },
+  "#yoGF8": {
+   "name": "Řehoř",
+   "team": 4,
+   "category": 0,
+   "startLevel": 0,
+   "score": 15570,
+   "shots": 310,
+   "hits": 75,
+   "deaths": 65,
+   "hitsOwn": 0,
+   "hitsOther": 75,
+   "deathsOwn": 0,
+   "deathsOther": 65,
+   "accuracy": 24,
+   "rocketTargets": 1,
+   "machineGun": 4,
+   "invincibility": 4,
+   "nukeStart": 2,
+   "nuke": 2,
+   "beacons": 14,
+   "hitPlayers": {
+    "Čeněk": 43,
+    "Žofie": 32
+   }
+  }
+ },
+ "targets": {
+  "@55": {
+   "name": "Červený terč",
+   "team": 5
+  },
+  "@46": {
+   "name": "Oranžový terč",
+   "team": 5
+  },
+  "@44": {
+   "name": "Zelený terč",
+   "team": 5
+  },
+  "@58": {
+   "name": "Aqua Terč",
+   "team": 5
+  },
+  "@56": {
+   "name": "Modrý terč",
+   "team": 5
+  },
+  "@49": {
+   "name": "Růžový terč",
+   "team": 5
+  }
+ }
+}

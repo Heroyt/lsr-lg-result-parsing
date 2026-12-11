@@ -1,0 +1,166 @@
+{
+ "mode": "LaserBall Classic",
+ "type": 28,
+ "start": "20220531143105",
+ "plannedMs": 720000,
+ "penalty": 0,
+ "endMs": 714205,
+ "solo": false,
+ "playerCount": 4,
+ "targetCount": 6,
+ "eventCount": 344,
+ "eventCodes": {
+  "0100": 1,
+  "0101": 1,
+  "0201": 187,
+  "0900": 1,
+  "1100": 8,
+  "1101": 11,
+  "1103": 22,
+  "1104": 76,
+  "1105": 11,
+  "1106": 11,
+  "1107": 11,
+  "1109": 4
+ },
+ "rounds": 11,
+ "teams": {
+  "0": {
+   "name": "Red Team",
+   "colour": 1,
+   "players": 2,
+   "score": 6
+  },
+  "3": {
+   "name": "Blue Team",
+   "colour": 4,
+   "players": 2,
+   "score": 5
+  }
+ },
+ "players": {
+  "#ChGEDU": {
+   "name": "Čeněk",
+   "team": 3,
+   "category": 0,
+   "startLevel": 0,
+   "score": 0,
+   "shots": 81,
+   "hits": 26,
+   "deaths": 20,
+   "hitsOwn": 0,
+   "hitsOther": 26,
+   "deathsOwn": 0,
+   "deathsOther": 20,
+   "accuracy": 32,
+   "passes": 3,
+   "ballGot": 5,
+   "steals": 6,
+   "lost": 5,
+   "clears": 3,
+   "hitPlayers": {
+    "Šárka": 13,
+    "Žofie": 13
+   }
+  },
+  "#OlO55": {
+   "name": "Žofie",
+   "team": 0,
+   "category": 0,
+   "startLevel": 0,
+   "score": 3,
+   "shots": 78,
+   "hits": 20,
+   "deaths": 26,
+   "hitsOwn": 0,
+   "hitsOther": 20,
+   "deathsOwn": 0,
+   "deathsOther": 26,
+   "accuracy": 26,
+   "passes": 1,
+   "ballGot": 5,
+   "goals": 3,
+   "steals": 6,
+   "lost": 6,
+   "clears": 1,
+   "hitPlayers": {
+    "Čeněk": 5,
+    "Řehoř": 15
+   }
+  },
+  "#s0Kr2": {
+   "name": "Řehoř",
+   "team": 3,
+   "category": 0,
+   "startLevel": 0,
+   "score": 5,
+   "shots": 42,
+   "hits": 19,
+   "deaths": 33,
+   "hitsOwn": 0,
+   "hitsOther": 19,
+   "deathsOwn": 0,
+   "deathsOther": 33,
+   "accuracy": 45,
+   "passes": 1,
+   "ballGot": 9,
+   "goals": 5,
+   "steals": 4,
+   "lost": 7,
+   "hitPlayers": {
+    "Šárka": 6,
+    "Žofie": 13
+   }
+  },
+  "#IvQsXZ": {
+   "name": "Šárka",
+   "team": 0,
+   "category": 0,
+   "startLevel": 0,
+   "score": 3,
+   "shots": 107,
+   "hits": 33,
+   "deaths": 19,
+   "hitsOwn": 0,
+   "hitsOther": 33,
+   "deathsOwn": 0,
+   "deathsOther": 19,
+   "accuracy": 31,
+   "passes": 3,
+   "ballGot": 4,
+   "goals": 3,
+   "steals": 6,
+   "lost": 4,
+   "hitPlayers": {
+    "Čeněk": 15,
+    "Řehoř": 18
+   }
+  }
+ },
+ "targets": {
+  "@56": {
+   "name": "Modrý terč",
+   "team": 3
+  },
+  "@44": {
+   "name": "Zelený terč",
+   "team": 1
+  },
+  "@55": {
+   "name": "Červený terč",
+   "team": 0
+  },
+  "@49": {
+   "name": "Růžový terč",
+   "team": 2
+  },
+  "@58": {
+   "name": "Aqua Terč",
+   "team": 4
+  },
+  "@46": {
+   "name": "Oranžový terč",
+   "team": 4
+  }
+ }
+}

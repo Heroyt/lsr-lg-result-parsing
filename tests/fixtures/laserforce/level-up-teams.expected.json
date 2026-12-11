@@ -1,0 +1,252 @@
+{
+ "mode": "Level Up Bonusy Tymy",
+ "type": 7,
+ "start": "20220610173644",
+ "plannedMs": 720000,
+ "penalty": -1000,
+ "endMs": 720008,
+ "solo": false,
+ "playerCount": 7,
+ "targetCount": 6,
+ "eventCount": 1668,
+ "eventCodes": {
+  "0100": 1,
+  "0101": 1,
+  "0201": 968,
+  "0205": 239,
+  "0206": 237,
+  "0400": 23,
+  "0402": 49,
+  "0900": 7,
+  "0B00": 125,
+  "0E00": 18
+ },
+ "rounds": 0,
+ "teams": {
+  "0": {
+   "name": "Červení",
+   "colour": 1,
+   "players": 3,
+   "score": 27510
+  },
+  "3": {
+   "name": "Zelení",
+   "colour": 2,
+   "players": 2,
+   "score": 15000
+  },
+  "5": {
+   "name": "Modří",
+   "colour": 4,
+   "players": 2,
+   "score": 26790
+  }
+ },
+ "players": {
+  "#EpqYP": {
+   "name": "Čeněk",
+   "team": 0,
+   "category": 0,
+   "startLevel": 0,
+   "score": 8020,
+   "shots": 178,
+   "hits": 60,
+   "deaths": 51,
+   "hitsOwn": 0,
+   "hitsOther": 60,
+   "deathsOwn": 0,
+   "deathsOther": 51,
+   "accuracy": 34,
+   "levelUps": 2,
+   "machineGun": 3,
+   "invincibility": 10,
+   "beacons": 18,
+   "hitPlayers": {
+    "Žofie": 22,
+    "Ďábel": 13,
+    "Řehoř": 16,
+    "Šárka": 9
+   }
+  },
+  "#NRALr": {
+   "name": "Žofie",
+   "team": 5,
+   "category": 0,
+   "startLevel": 0,
+   "score": 18740,
+   "shots": 283,
+   "hits": 114,
+   "deaths": 99,
+   "hitsOwn": 0,
+   "hitsOther": 114,
+   "deathsOwn": 0,
+   "deathsOther": 99,
+   "accuracy": 40,
+   "levelUps": 3,
+   "machineGun": 3,
+   "invincibility": 8,
+   "beacons": 29,
+   "hitPlayers": {
+    "Ůlinka": 46,
+    "Čeněk": 32,
+    "Řehoř": 6,
+    "Ťapka": 18,
+    "Šárka": 12
+   }
+  },
+  "#eXxQo": {
+   "name": "Řehoř",
+   "team": 3,
+   "category": 0,
+   "startLevel": 0,
+   "score": 9620,
+   "shots": 251,
+   "hits": 57,
+   "deaths": 57,
+   "hitsOwn": 0,
+   "hitsOther": 57,
+   "deathsOwn": 0,
+   "deathsOther": 57,
+   "accuracy": 23,
+   "levelUps": 3,
+   "machineGun": 4,
+   "invincibility": 7,
+   "beacons": 21,
+   "hitPlayers": {
+    "Ůlinka": 12,
+    "Čeněk": 8,
+    "Žofie": 8,
+    "Ďábel": 20,
+    "Ťapka": 9
+   }
+  },
+  "#nEoOb": {
+   "name": "Šárka",
+   "team": 3,
+   "category": 0,
+   "startLevel": 0,
+   "score": 5380,
+   "shots": 151,
+   "hits": 40,
+   "deaths": 81,
+   "hitsOwn": 0,
+   "hitsOther": 40,
+   "deathsOwn": 0,
+   "deathsOther": 81,
+   "accuracy": 26,
+   "levelUps": 2,
+   "machineGun": 2,
+   "invincibility": 11,
+   "beacons": 15,
+   "hitPlayers": {
+    "Ůlinka": 10,
+    "Čeněk": 4,
+    "Žofie": 7,
+    "Ďábel": 14,
+    "Ťapka": 5
+   }
+  },
+  "#hCveJ": {
+   "name": "Ťapka",
+   "team": 0,
+   "category": 0,
+   "startLevel": 1,
+   "score": 7490,
+   "shots": 177,
+   "hits": 54,
+   "deaths": 37,
+   "hitsOwn": 0,
+   "hitsOther": 54,
+   "deathsOwn": 0,
+   "deathsOther": 37,
+   "accuracy": 31,
+   "levelUps": 2,
+   "machineGun": 4,
+   "invincibility": 5,
+   "beacons": 13,
+   "hitPlayers": {
+    "Žofie": 12,
+    "Ďábel": 13,
+    "Řehoř": 13,
+    "Šárka": 16
+   }
+  },
+  "#0zDCc": {
+   "name": "Ůlinka",
+   "team": 0,
+   "category": 0,
+   "startLevel": 1,
+   "score": 12000,
+   "shots": 241,
+   "hits": 98,
+   "deaths": 75,
+   "hitsOwn": 0,
+   "hitsOther": 98,
+   "deathsOwn": 0,
+   "deathsOther": 75,
+   "accuracy": 41,
+   "levelUps": 3,
+   "machineGun": 5,
+   "invincibility": 4,
+   "beacons": 14,
+   "hitPlayers": {
+    "Žofie": 50,
+    "Ďábel": 16,
+    "Řehoř": 16,
+    "Šárka": 16
+   }
+  },
+  "#da3mm": {
+   "name": "Ďábel",
+   "team": 5,
+   "category": 0,
+   "startLevel": 0,
+   "score": 8050,
+   "shots": 163,
+   "hits": 53,
+   "deaths": 76,
+   "hitsOwn": 0,
+   "hitsOther": 53,
+   "deathsOwn": 0,
+   "deathsOther": 76,
+   "accuracy": 33,
+   "levelUps": 3,
+   "machineGun": 2,
+   "invincibility": 4,
+   "beacons": 15,
+   "hitPlayers": {
+    "Ůlinka": 7,
+    "Čeněk": 7,
+    "Řehoř": 6,
+    "Ťapka": 5,
+    "Šárka": 28
+   }
+  }
+ },
+ "targets": {
+  "@49": {
+   "name": "Růžový terč",
+   "team": 8
+  },
+  "@56": {
+   "name": "Modrý terč",
+   "team": 8
+  },
+  "@58": {
+   "name": "Aqua Terč",
+   "team": 8
+  },
+  "@44": {
+   "name": "Zelený terč",
+   "team": 8
+  },
+  "@55": {
+   "name": "Červený terč",
+   "team": 8
+  },
+  "@46": {
+   "name": "Oranžový terč",
+   "team": 8
+  }
+ }
+}

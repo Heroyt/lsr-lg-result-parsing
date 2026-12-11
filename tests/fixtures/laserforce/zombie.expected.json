@@ -1,0 +1,240 @@
+{
+ "mode": "Zombie Apocalypse",
+ "type": 24,
+ "start": "20220611133135",
+ "plannedMs": 720000,
+ "penalty": -1000,
+ "endMs": 719997,
+ "solo": false,
+ "playerCount": 7,
+ "targetCount": 6,
+ "eventCount": 1336,
+ "eventCodes": {
+  "0100": 1,
+  "0101": 1,
+  "0201": 1000,
+  "0205": 33,
+  "0206": 263,
+  "0300": 8,
+  "0306": 1,
+  "1100": 7,
+  "1101": 2,
+  "1104": 4,
+  "1105": 14,
+  "8": 2
+ },
+ "rounds": 0,
+ "teams": {
+  "0": {
+   "name": "Fire Survivors",
+   "colour": 11,
+   "players": 3,
+   "score": 6605
+  },
+  "1": {
+   "name": "Ice Survivors",
+   "colour": 12,
+   "players": 3,
+   "score": 10309
+  },
+  "2": {
+   "name": "Zombies",
+   "colour": 2,
+   "players": 1,
+   "score": 10000
+  }
+ },
+ "players": {
+  "#yIZ4R0": {
+   "name": "Čeněk",
+   "team": 2,
+   "category": 2,
+   "startLevel": 6,
+   "score": 10000,
+   "shots": 141,
+   "hits": 76,
+   "deaths": 54,
+   "hitsOwn": 0,
+   "hitsOther": 76,
+   "deathsOwn": 0,
+   "deathsOther": 54,
+   "accuracy": 54,
+   "rockets": 1,
+   "rocketTargets": 3,
+   "hitPlayers": {
+    "Ůlinka": 11,
+    "Šárka": 15,
+    "Ťapka": 13,
+    "Žofie": 19,
+    "Řehoř": 11,
+    "Ďábel": 7
+   }
+  },
+  "#VLKrx": {
+   "name": "Žofie",
+   "team": 0,
+   "category": 1,
+   "startLevel": 0,
+   "score": 1801,
+   "shots": 256,
+   "hits": 44,
+   "deaths": 45,
+   "hitsOwn": 12,
+   "hitsOther": 32,
+   "deathsOwn": 8,
+   "deathsOther": 37,
+   "accuracy": 17,
+   "rocketDeaths": 1,
+   "hitPlayers": {
+    "Ůlinka": 5,
+    "Šárka": 8,
+    "Ťapka": 4,
+    "Řehoř": 5,
+    "Ďábel": 11,
+    "Čeněk": 11
+   }
+  },
+  "#jbpgS": {
+   "name": "Řehoř",
+   "team": 0,
+   "category": 1,
+   "startLevel": 0,
+   "score": 1401,
+   "shots": 80,
+   "hits": 20,
+   "deaths": 44,
+   "hitsOwn": 4,
+   "hitsOther": 16,
+   "deathsOwn": 11,
+   "deathsOther": 33,
+   "accuracy": 25,
+   "hitPlayers": {
+    "Ůlinka": 1,
+    "Šárka": 2,
+    "Ťapka": 4,
+    "Žofie": 2,
+    "Ďábel": 6,
+    "Čeněk": 5
+   }
+  },
+  "#9XAgp": {
+   "name": "Šárka",
+   "team": 0,
+   "category": 1,
+   "startLevel": 0,
+   "score": 3403,
+   "shots": 273,
+   "hits": 55,
+   "deaths": 46,
+   "hitsOwn": 12,
+   "hitsOther": 43,
+   "deathsOwn": 9,
+   "deathsOther": 37,
+   "accuracy": 20,
+   "hitPlayers": {
+    "Ůlinka": 6,
+    "Ťapka": 14,
+    "Žofie": 6,
+    "Řehoř": 6,
+    "Ďábel": 5,
+    "Čeněk": 18
+   }
+  },
+  "#9bMwA": {
+   "name": "Ťapka",
+   "team": 1,
+   "category": 1,
+   "startLevel": 7,
+   "score": 5503,
+   "shots": 66,
+   "hits": 54,
+   "deaths": 41,
+   "hitsOwn": 3,
+   "hitsOther": 51,
+   "deathsOwn": 4,
+   "deathsOther": 37,
+   "accuracy": 82,
+   "rocketTargets": 2,
+   "hitPlayers": {
+    "Ůlinka": 1,
+    "Šárka": 10,
+    "Žofie": 10,
+    "Řehoř": 10,
+    "Ďábel": 4,
+    "Čeněk": 19
+   }
+  },
+  "#1IJ82": {
+   "name": "Ůlinka",
+   "team": 1,
+   "category": 1,
+   "startLevel": 0,
+   "score": 2403,
+   "shots": 219,
+   "hits": 25,
+   "deaths": 30,
+   "hitsOwn": 7,
+   "hitsOther": 18,
+   "deathsOwn": 7,
+   "deathsOther": 23,
+   "accuracy": 11,
+   "hitPlayers": {
+    "Šárka": 6,
+    "Ťapka": 4,
+    "Žofie": 4,
+    "Řehoř": 6,
+    "Ďábel": 4,
+    "Čeněk": 1
+   }
+  },
+  "#trhUH": {
+   "name": "Ďábel",
+   "team": 1,
+   "category": 1,
+   "startLevel": 0,
+   "score": 2403,
+   "shots": 261,
+   "hits": 23,
+   "deaths": 37,
+   "hitsOwn": 7,
+   "hitsOther": 16,
+   "deathsOwn": 6,
+   "deathsOther": 31,
+   "accuracy": 9,
+   "rocketTargets": 3,
+   "hitPlayers": {
+    "Ůlinka": 6,
+    "Šárka": 5,
+    "Ťapka": 2,
+    "Žofie": 4,
+    "Řehoř": 6
+   }
+  }
+ },
+ "targets": {
+  "@44": {
+   "name": "Zelený terč",
+   "team": 3
+  },
+  "@49": {
+   "name": "Růžový terč",
+   "team": 3
+  },
+  "@46": {
+   "name": "Oranžový terč",
+   "team": 3
+  },
+  "@58": {
+   "name": "Aqua Terč",
+   "team": 3
+  },
+  "@55": {
+   "name": "Červený terč",
+   "team": 3
+  },
+  "@56": {
+   "name": "Modrý terč",
+   "team": 3
+  }
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "mode": "Space Marines 5",
+ "type": 5,
+ "start": "20220530165455",
+ "plannedMs": 720000,
+ "penalty": -1000,
+ "endMs": 394906,
+ "solo": false,
+ "playerCount": 8,
+ "targetCount": 6,
+ "eventCount": 513,
+ "eventCodes": {
+  "0100": 1,
+  "0101": 1,
+  "0201": 226,
+  "0202": 7,
+  "0203": 48,
+  "0204": 13,
+  "0205": 34,
+  "0206": 90,
+  "0300": 8,
+  "0303": 1,
+  "0404": 1,
+  "0405": 1,
+  "0500": 49,
+  "0502": 27,
+  "0900": 6
+ },
+ "rounds": 0,
+ "teams": {
+  "0": {
+   "name": "Červení",
+   "colour": 1,
+   "players": 4,
+   "score": 1782
+  },
+  "3": {
+   "name": "Zelení",
+   "colour": 2,
+   "players": 4,
+   "score": 13053
+  }
+ },
+ "players": {
+  "#2F2TY": {
+   "name": "Čeněk",
+   "team": 3,
+   "category": 5,
+   "startLevel": 0,
+   "score": 3206,
+   "shots": 28,
+   "hits": 3,
+   "deaths": 5,
+   "hitsOwn": 0,
+   "hitsOther": 3,
+   "deathsOwn": 0,
+   "deathsOther": 5,
+   "accuracy": 11,
+   "tHits": 12,
+   "tDest": 6,
+   "addedAmmo": 14,
+   "livesAddedTo": 25,
+   "hitPlayers": {
+    "Šárka": 1,
+    "Ťapka": 1,
+    "Ňuňu": 1
+   },
+   "targetHits": {
+    "Zelený terč @44": 2,
+    "Oranžový terč @46": 2,
+    "Růžový terč @49": 2,
+    "Červený terč @55": 2,
+    "Modrý terč @56": 2,
+    "Aqua Terč @58": 2
+   },
+   "targetsDestroyed": {
+    "Zelený terč @44": 1,
+    "Oranžový terč @46": 1,
+    "Růžový terč @49": 1,
+    "Červený terč @55": 1,
+    "Modrý terč @56": 1,
+    "Aqua Terč @58": 1
+   }
+  },
+  "#gWbBH": {
+   "name": "Žofie",
+   "team": 0,
+   "category": 4,
+   "startLevel": 0,
+   "score": 2001,
+   "shots": 70,
+   "hits": 17,
+   "deaths": 10,
+   "hitsOwn": 0,
+   "hitsOther": 17,
+   "deathsOwn": 1,
+   "deathsOther": 9,
+   "accuracy": 24,
+   "tHits": 4,
+   "tDest": 1,
+   "addedLives": 12,
+   "hitPlayers": {
+    "Čeněk": 1,
+    "Ďábel": 2,
+    "Řehoř": 7,
+    "Ůlinka": 7
+   },
+   "targetHits": {
+    "Zelený terč @44": 3,
+    "Oranžový terč @46": 1
+   },
+   "targetsDestroyed": {
+    "Zelený terč @44": 1
+   }
+  },
+  "#7UzRf": {
+   "name": "Řehoř",
+   "team": 3,
+   "category": 3,
+   "startLevel": 0,
+   "score": 1520,
+   "shots": 59,
+   "hits": 26,
+   "deaths": 14,
+   "hitsOwn": 4,
+   "hitsOther": 22,
+   "deathsOwn": 0,
+   "deathsOther": 14,
+   "accuracy": 44,
+   "tHits": 5,
+   "livesAddedTo": 6,
+   "ammoAddedTo": 7,
+   "hitPlayers": {
+    "Šárka": 7,
+    "Ťapka": 5,
+    "Žofie": 2,
+    "Ňuňu": 8,
+    "Ůlinka": 4
+   },
+   "targetHits": {
+    "Zelený terč @44": 1,
+    "Oranžový terč @46": 2,
+    "Modrý terč @56": 1,
+    "Aqua Terč @58": 1
+   }
+  },
+  "#AdRkd": {
+   "name": "Šárka",
+   "team": 0,
+   "category": 1,
+   "startLevel": 0,
+   "score": 320,
+   "shots": 55,
+   "hits": 12,
+   "deaths": 34,
+   "hitsOwn": 1,
+   "hitsOther": 11,
+   "deathsOwn": 6,
+   "deathsOther": 28,
+   "accuracy": 22,
+   "tHits": 7,
+   "rocketTargets": 5,
+   "livesAddedTo": 5,
+   "ammoAddedTo": 6,
+   "hitPlayers": {
+    "Čeněk": 2,
+    "Ďábel": 1,
+    "Řehoř": 5,
+    "Ťapka": 1,
+    "Ůlinka": 3
+   },
+   "targetHits": {
+    "Zelený terč @44": 3,
+    "Oranžový terč @46": 1,
+    "Červený terč @55": 2,
+    "Aqua Terč @58": 1
+   }
+  },
+  "#bMC9o": {
+   "name": "Ťapka",
+   "team": 0,
+   "category": 5,
+   "startLevel": 0,
+   "score": -220,
+   "shots": 15,
+   "hits": 1,
+   "deaths": 16,
+   "hitsOwn": 0,
+   "hitsOther": 1,
+   "deathsOwn": 2,
+   "deathsOther": 14,
+   "accuracy": 7,
+   "tHits": 1,
+   "addedAmmo": 13,
+   "livesAddedTo": 4,
+   "hitPlayers": {
+    "Čeněk": 1
+   },
+   "targetHits": {
+    "Modrý terč @56": 1
+   }
+  },
+  "#u0tUJ": {
+   "name": "Ůlinka",
+   "team": 3,
+   "category": 1,
+   "startLevel": 0,
+   "score": 3102,
+   "shots": 60,
+   "hits": 24,
+   "deaths": 15,
+   "hitsOwn": 0,
+   "hitsOther": 24,
+   "deathsOwn": 4,
+   "deathsOther": 11,
+   "accuracy": 40,
+   "tHits": 5,
+   "tDest": 1,
+   "rocketTargets": 3,
+   "nukeStart": 1,
+   "nuke": 1,
+   "livesAddedTo": 6,
+   "ammoAddedTo": 4,
+   "hitPlayers": {
+    "Šárka": 9,
+    "Ťapka": 4,
+    "Žofie": 4,
+    "Ňuňu": 7
+   },
+   "targetHits": {
+    "Zelený terč @44": 3,
+    "Oranžový terč @46": 2
+   },
+   "targetsDestroyed": {
+    "Červený terč @55": 1
+   }
+  },
+  "#2jR6mX": {
+   "name": "Ďábel",
+   "team": 3,
+   "category": 4,
+   "startLevel": 0,
+   "score": 5225,
+   "shots": 71,
+   "hits": 28,
+   "deaths": 4,
+   "hitsOwn": 0,
+   "hitsOther": 28,
+   "deathsOwn": 0,
+   "deathsOther": 4,
+   "accuracy": 39,
+   "tHits": 10,
+   "tDest": 5,
+   "addedLives": 37,
+   "ammoAddedTo": 3,
+   "hitPlayers": {
+    "Šárka": 11,
+    "Ťapka": 4,
+    "Žofie": 3,
+    "Ňuňu": 10
+   },
+   "targetHits": {
+    "Oranžový terč @46": 2,
+    "Růžový terč @49": 2,
+    "Červený terč @55": 2,
+    "Modrý terč @56": 2,
+    "Aqua Terč @58": 2
+   },
+   "targetsDestroyed": {
+    "Oranžový terč @46": 1,
+    "Růžový terč @49": 1,
+    "Červený terč @55": 1,
+    "Modrý terč @56": 1,
+    "Aqua Terč @58": 1
+   }
+  },
+  "#pzIpK": {
+   "name": "Ňuňu",
+   "team": 0,
+   "category": 3,
+   "startLevel": 0,
+   "score": -319,
+   "shots": 60,
+   "hits": 13,
+   "deaths": 26,
+   "hitsOwn": 8,
+   "hitsOther": 5,
+   "deathsOwn": 0,
+   "deathsOther": 26,
+   "accuracy": 22,
+   "tHits": 4,
+   "tDest": 1,
+   "livesAddedTo": 3,
+   "ammoAddedTo": 7,
+   "hitPlayers": {
+    "Čeněk": 1,
+    "Ďábel": 1,
+    "Řehoř": 2,
+    "Šárka": 6,
+    "Ťapka": 1,
+    "Žofie": 1,
+    "Ůlinka": 1
+   },
+   "targetHits": {
+    "Zelený terč @44": 4
+   },
+   "targetsDestroyed": {
+    "Zelený terč @44": 1
+   }
+  }
+ },
+ "targets": {
+  "@49": {
+   "name": "Růžový terč",
+   "team": 8
+  },
+  "@56": {
+   "name": "Modrý terč",
+   "team": 8
+  },
+  "@44": {
+   "name": "Zelený terč",
+   "team": 8
+  },
+  "@58": {
+   "name": "Aqua Terč",
+   "team": 8
+  },
+  "@46": {
+   "name": "Oranžový terč",
+   "team": 8
+  },
+  "@55": {
+   "name": "Červený terč",
+   "team": 8
+  }
+ }
+}

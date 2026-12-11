@@ -1,0 +1,158 @@
+{
+ "mode": "Level Up Bonusy Individual",
+ "type": 7,
+ "start": "20220610170838",
+ "plannedMs": 720000,
+ "penalty": -1000,
+ "endMs": 720013,
+ "solo": true,
+ "playerCount": 4,
+ "targetCount": 6,
+ "eventCount": 1239,
+ "eventCodes": {
+  "0100": 1,
+  "0101": 1,
+  "0201": 671,
+  "0205": 278,
+  "0206": 127,
+  "0300": 1,
+  "0400": 11,
+  "0402": 37,
+  "0B00": 101,
+  "0E00": 11
+ },
+ "rounds": 0,
+ "teams": {
+  "0": {
+   "name": "Players",
+   "colour": 11,
+   "players": 4,
+   "score": 59980
+  }
+ },
+ "players": {
+  "#Sseh2": {
+   "name": "Čeněk",
+   "team": 0,
+   "category": 0,
+   "startLevel": 0,
+   "score": 11920,
+   "shots": 217,
+   "hits": 73,
+   "deaths": 49,
+   "hitsOwn": 0,
+   "hitsOther": 73,
+   "deathsOwn": 0,
+   "deathsOther": 49,
+   "accuracy": 34,
+   "levelUps": 3,
+   "machineGun": 3,
+   "invincibility": 7,
+   "beacons": 22,
+   "hitPlayers": {
+    "Řehoř": 31,
+    "Žofie": 14,
+    "Šárka": 28
+   }
+  },
+  "#W1OnP": {
+   "name": "Žofie",
+   "team": 0,
+   "category": 0,
+   "startLevel": 0,
+   "score": 19860,
+   "shots": 327,
+   "hits": 133,
+   "deaths": 122,
+   "hitsOwn": 0,
+   "hitsOther": 133,
+   "deathsOwn": 0,
+   "deathsOther": 122,
+   "accuracy": 41,
+   "rocketTargets": 1,
+   "levelUps": 3,
+   "machineGun": 4,
+   "invincibility": 17,
+   "beacons": 38,
+   "hitPlayers": {
+    "Řehoř": 104,
+    "Čeněk": 16,
+    "Šárka": 13
+   }
+  },
+  "#JYfL5": {
+   "name": "Řehoř",
+   "team": 0,
+   "category": 0,
+   "startLevel": 0,
+   "score": 15850,
+   "shots": 333,
+   "hits": 129,
+   "deaths": 166,
+   "hitsOwn": 0,
+   "hitsOther": 129,
+   "deathsOwn": 0,
+   "deathsOther": 166,
+   "accuracy": 39,
+   "levelUps": 2,
+   "machineGun": 1,
+   "invincibility": 6,
+   "beacons": 14,
+   "hitPlayers": {
+    "Čeněk": 11,
+    "Žofie": 91,
+    "Šárka": 27
+   }
+  },
+  "#boNJl": {
+   "name": "Šárka",
+   "team": 0,
+   "category": 0,
+   "startLevel": 0,
+   "score": 12350,
+   "shots": 199,
+   "hits": 70,
+   "deaths": 68,
+   "hitsOwn": 0,
+   "hitsOther": 70,
+   "deathsOwn": 0,
+   "deathsOther": 68,
+   "accuracy": 35,
+   "levelUps": 3,
+   "machineGun": 3,
+   "invincibility": 7,
+   "beacons": 27,
+   "hitPlayers": {
+    "Řehoř": 31,
+    "Čeněk": 22,
+    "Žofie": 17
+   }
+  }
+ },
+ "targets": {
+  "@56": {
+   "name": "Modrý terč",
+   "team": 1
+  },
+  "@49": {
+   "name": "Růžový terč",
+   "team": 1
+  },
+  "@46": {
+   "name": "Oranžový terč",
+   "team": 1
+  },
+  "@58": {
+   "name": "Aqua Terč",
+   "team": 1
+  },
+  "@44": {
+   "name": "Zelený terč",
+   "team": 1
+  },
+  "@55": {
+   "name": "Červený terč",
+   "team": 1
+  }
+ }
+}
