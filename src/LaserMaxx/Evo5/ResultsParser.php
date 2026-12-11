@@ -105,7 +105,6 @@ abstract class ResultsParser extends AbstractResultsParser
 
         $keysVests = [];
         $currKey = 1;
-        $now = new DateTime();
         foreach ($titles as $key => $title) {
             $args = $this->getArgs($argsAll[$key]);
 
@@ -133,7 +132,7 @@ abstract class ResultsParser extends AbstractResultsParser
                     if ($argsCount !== 5) {
                         throw new ResultsParseException('Invalid argument count in GAME');
                     }
-                    [$gameNumber, , $dateStart, $dateEnd, $playerCount] = $args;
+                    [$gameNumber, , $dateStart, $dateEnd] = $args;
                     $game->fileNumber = (int)$gameNumber;
                     if ($dateStart !== $this::EMPTY_DATE) {
                         $date = DateTime::createFromFormat('YmdHis', $dateStart);
@@ -216,8 +215,8 @@ abstract class ResultsParser extends AbstractResultsParser
                     // [0] Respawn time [s]
                     // [1] Starting ammo
                     // [2] Starting lives
-                    // [3] High-score
-                    // [4] ???
+                    // [3] Ammo as clips: ammo per clip + (clips << 8), e.g. 15 shots x 20 clips; not parsed
+                    // [4] Ammo as clips for the "Trooper" gun type (same encoding); not parsed
                 case 'STYLEX':
                     if ($argsCount < 3) {
                         throw new ResultsParseException('Invalid argument count in STYLE');
@@ -255,7 +254,7 @@ abstract class ResultsParser extends AbstractResultsParser
                     // [20] Display on during game
                     // [21] Dimmed LEDs in game
                     // [22] ???
-                    // [23] Dimmed LEDs when armed
+                    // [23] Virtual ammo clips (correlates with the profile's VirtualAmmoClips; not "dimmed LEDs when armed")
                     // [24] ???
                     // [25] Show special packs when armed
                     // [26] Ammo clips (0 = off)
@@ -278,8 +277,8 @@ abstract class ResultsParser extends AbstractResultsParser
                     // [5] Score per shot
                     // [6] Score for Machine gun
                     // [7] Score for Invisibility
-                    // [8] Score for Agent
-                    // [9] Score for Shield
+                    // [8] Score for Shield
+                    // [9] Score for Agent (Spy)
                     // [10] Highscore
                     // [11] Accuracy bonus (0 = off, 1 = Accuracy factor, 2 = Accuracy threshold)
                     // [12] Accuracy threshold
@@ -299,8 +298,8 @@ abstract class ResultsParser extends AbstractResultsParser
                         shot: (int)$args[5],
                         machineGun: (int)$args[6],
                         invisibility: (int)$args[7],
-                        agent: (int)$args[8],
-                        shield: (int)$args[9],
+                        agent: (int)$args[9],
+                        shield: (int)$args[8],
                         highscore: (int)($args[10] ?? 0),
                         accuracyBonus: AccuracyBonus::tryFrom((int)($args[11] ?? 0)) ?? AccuracyBonus::OFF,
                         accuracyThreshold: (int)($args[12] ?? 0),

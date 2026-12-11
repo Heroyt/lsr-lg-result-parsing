@@ -106,7 +106,6 @@ abstract class ResultsParser extends AbstractResultsParser
 
         $keysVests = [];
         $currKey = 1;
-        $now = new DateTime();
         foreach ($titles as $key => $title) {
             $args = $this->getArgs($argsAll[$key]);
 
@@ -204,7 +203,7 @@ abstract class ResultsParser extends AbstractResultsParser
                     // [3] Play length [min]
                     // [4] Locked
                     // [5] Game type - Solo (0), Team (1), Team capture (2), Zombies (Solo = 3, Team = 4), VIP (5), Crossfire (6), Sensortag (Solo = 7, Team = 8), Rock-Paper-Scissors (9), Parallel (10)
-                    // [6] Do NOT print scorecards.
+                    // [6] Print cards (PrintCards; 0 = do not print the scorecards, 1 = print them)
                 case 'STYLE':
                     if ($argsCount !== 7) {
                         throw new ResultsParseException('Invalid argument count in STYLE');
@@ -268,7 +267,7 @@ abstract class ResultsParser extends AbstractResultsParser
                     // [20] Display on during game
                     // [21] Dimmed LEDs in game
                     // [22] ???
-                    // [23] Dimmed LEDs when armed
+                    // [23] Virtual ammo clips? (confirmed for EVO-5 only; not "dimmed LEDs when armed")
                     // [24] ???
                     // [25] Show special packs when armed
                     // [26] Ammo clips (0 = off, 41 = reload after 5 seconds, 42 = reload after 5 trigger pulls, 3 = reload after pressing chest button)
@@ -298,10 +297,10 @@ abstract class ResultsParser extends AbstractResultsParser
                     // [3] Hit teammate
                     // [4] Death from pod
                     // [5] Score per shot
-                    // [6] ??? (Machine gun)
-                    // [7] ??? (Invisibility)
-                    // [8] ??? (Agent)
-                    // [9] ??? (Shield)
+                    // [6] Score for Machine gun (Blast power; not parsed - see [16])
+                    // [7] Score for Invisibility (Stealth power; not parsed - see [16])
+                    // [8] Score for Shield (not parsed - see [16])
+                    // [9] Score for Agent (Spy; not parsed - see [16])
                     // [10] Highscore
                     // [11] Accuracy bonus (0 = off, 1 = Accuracy factor, 2 = Accuracy threshold)
                     // [12] Accuracy threshold

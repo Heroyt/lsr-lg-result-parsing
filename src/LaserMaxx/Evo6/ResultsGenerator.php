@@ -76,7 +76,7 @@ class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
         STYLELEDS{0,15,15,15,15,15,1,5,1,0,15}#
         STYLEFLAGS{0,0,1,1,0,{$antiStalking},{$blastShots},{$allowFriendlyFire},0,1,0,1,0,1,1,1,1,1,0,0,0,1,0,0,1,0,{$reloading},{$ammoClips},{$game->triggerSpeed->value},0}#
         STYLESOUNDS{255}#
-        SCORING{{$game->scoring->deathOther},{$game->scoring->hitOther},{$game->scoring->deathOwn},{$game->scoring->hitOwn},{$game->scoring->hitPod},{$game->scoring->shot},{$game->scoring->machineGun},{$game->scoring->invisibility},{$game->scoring->agent},{$game->scoring->shield},0,{$game->scoring->accuracyBonus->value},{$game->scoring->accuracyThreshold},{$game->scoring->accuracyThresholdBonus},{$game->scoring->encouragementBonus->value},{$game->scoring->encouragementBonusScore},{$game->scoring->power},{$game->scoring->penalty}}#
+        SCORING{{$game->scoring->deathOther},{$game->scoring->hitOther},{$game->scoring->deathOwn},{$game->scoring->hitOwn},{$game->scoring->hitPod},{$game->scoring->shot},{$game->scoring->machineGun},{$game->scoring->invisibility},{$game->scoring->shield},{$game->scoring->agent},0,{$game->scoring->accuracyBonus->value},{$game->scoring->accuracyThreshold},{$game->scoring->accuracyThresholdBonus},{$game->scoring->encouragementBonus->value},{$game->scoring->encouragementBonusScore},{$game->scoring->power},{$game->scoring->penalty}}#
         ENVIRONMENT{,,,,,C:\LaserMaxx\shared\music\evo6.mp3,,,,,}#
         REALITY{0}#
         {$this->getVipStyle($game)}
