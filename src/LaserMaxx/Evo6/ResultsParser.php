@@ -12,6 +12,7 @@ use Lsr\Lg\Results\Enums\GameModeType;
 use Lsr\Lg\Results\Exception\ResultsParseException;
 use Lsr\Lg\Results\Interface\Models\ModifyScoresMode;
 use Lsr\Lg\Results\LaserMaxx\AccuracyBonus;
+use Lsr\Lg\Results\LaserMaxx\ReadsHitColumns;
 use Lsr\Lg\Results\LaserMaxx\VipSettings;
 use Lsr\Lg\Results\LaserMaxx\ZombieSettings;
 use Lsr\Lg\Results\Timing;
@@ -31,6 +32,7 @@ use Lsr\Orm\Model;
  */
 abstract class ResultsParser extends AbstractResultsParser
 {
+    use ReadsHitColumns;
     use WithMetadata;
 
     public const string REGEXP = '/([A-Z]+){([^{}]*)}#/';
@@ -107,6 +109,7 @@ abstract class ResultsParser extends AbstractResultsParser
         $keysVests = [];
         $currKey = 1;
         $now = new DateTime();
+        $hitColumns = $this->getHitColumns($titles, $argsAll);
         foreach ($titles as $key => $title) {
             $args = $this->getArgs($argsAll[$key]);
 
@@ -712,8 +715,10 @@ abstract class ResultsParser extends AbstractResultsParser
                             ) . PHP_EOL . $this->fileName . ':' . PHP_EOL . $this->fileContents,
                         );
                     }
+                    // Columns follow the HITS rows; when they do not, the order of the PACK rows is all there is
+                    $columns = $hitColumns ?? $keysVests;
                     foreach ($game->players as $player2) {
-                        $player->addHits($player2, (int)($args[$keysVests[$player2->vest] ?? -1] ?? 0));
+                        $player->addHits($player2, (int)($args[$columns[$player2->vest] ?? -1] ?? 0));
                     }
                     break;
 

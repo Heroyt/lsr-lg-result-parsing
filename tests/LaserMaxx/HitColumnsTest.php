@@ -34,7 +34,7 @@ final class HitColumnsTest extends TestCase
 {
     private const array VESTS = [1, 2, 3, 4];
 
-    private const string WARNING = 'HITS columns do not match the HITS rows';
+    private const string WARNING = 'HITS columns do not match the HITS rows, reading them in the order of the PACK rows';
 
     /** @var list<string> */
     private array $warnings = [];
