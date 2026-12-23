@@ -376,6 +376,8 @@ abstract class ResultsParser extends AbstractResultsParser
                         default => HitType::NORMAL,
                     };
                     $game->vipSettings = new VipSettings(
+                        // The console writes 0 here even for a VIP game type: the game type states the mode.
+                        on: ((int)$args[0]) !== 0 || $game->gameStyleType === GameStyleType::VIP,
                         lives: (int)$args[1],
                         ammo: (int)$args[2],
                         respawn: (((int)$args[12]) !== 0) ? (int)$args[13] : $game->respawn,
@@ -396,6 +398,10 @@ abstract class ResultsParser extends AbstractResultsParser
                     // [6] Rainbow LED
                 case 'VAMPIRESTYLE':
                     $game->zombieSettings = new ZombieSettings(
+                        // As VIPSTYLE[0]: 0 even for the zombie game types.
+                        on: ((int)$args[0]) !== 0
+                            || $game->gameStyleType === GameStyleType::ZOMBIES_SOLO
+                            || $game->gameStyleType === GameStyleType::ZOMBIES_TEAM,
                         lives: (int)$args[3],
                         ammo: (int)$args[4],
                         infectHits: ((int)$args[5]) + 1,
