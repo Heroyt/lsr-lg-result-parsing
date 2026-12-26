@@ -105,7 +105,6 @@ abstract class ResultsParser extends AbstractResultsParser
 
         $keysVests = [];
         $currKey = 1;
-        $now = new DateTime();
         foreach ($titles as $key => $title) {
             $args = $this->getArgs($argsAll[$key]);
 
@@ -133,7 +132,7 @@ abstract class ResultsParser extends AbstractResultsParser
                     if ($argsCount !== 5) {
                         throw new ResultsParseException('Invalid argument count in GAME');
                     }
-                    [$gameNumber, , $dateStart, $dateEnd, $playerCount] = $args;
+                    [$gameNumber, , $dateStart, $dateEnd] = $args;
                     $game->fileNumber = (int)$gameNumber;
                     if ($dateStart !== $this::EMPTY_DATE) {
                         $date = DateTime::createFromFormat('YmdHis', $dateStart);

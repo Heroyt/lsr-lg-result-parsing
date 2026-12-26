@@ -106,7 +106,6 @@ abstract class ResultsParser extends AbstractResultsParser
 
         $keysVests = [];
         $currKey = 1;
-        $now = new DateTime();
         foreach ($titles as $key => $title) {
             $args = $this->getArgs($argsAll[$key]);
 
