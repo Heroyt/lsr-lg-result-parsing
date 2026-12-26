@@ -6,6 +6,9 @@ namespace Lsr\Lg\Results\Tests\LaserMaxx;
 
 use Lsr\LaserLiga\PlayerProviderInterface;
 use Lsr\Lg\Results\Interface\GameModeProviderInterface;
+use Lsr\Lg\Results\LaserMaxx\Evo6\ResultsGenerator;
+use Lsr\Lg\Results\LaserMaxx\VipSettings;
+use Lsr\Lg\Results\LaserMaxx\ZombieSettings;
 use Lsr\Lg\Results\Tests\Mocks\LaserMaxx\Evo6GameMock;
 use Lsr\Lg\Results\Tests\Mocks\LaserMaxx\Evo6ParserMock;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -48,5 +51,31 @@ final class Evo6SpecialModeTest extends TestCase
         self::assertInstanceOf(Evo6GameMock::class, $game);
 
         self::assertSame([$vip, $zombies], [$game->vipSettings->on, $game->zombieSettings->on]);
+    }
+
+    public function test_exported_vip_and_zombie_lines_keep_switches_the_game_type_does_not_state(): void {
+        $game = new Evo6GameMock();
+        $game->vipSettings = new VipSettings(on: true, lives: 3, ammo: 20);
+        $game->zombieSettings = new ZombieSettings(on: true, lives: 2, ammo: 30, infectHits: 1);
+        $generator = new ResultsGenerator();
+
+        $parsed = new Evo6ParserMock(
+            $this->createStub(PlayerProviderInterface::class),
+            $this->createStub(GameModeProviderInterface::class),
+            Evo6GameMock::class,
+        )->setContents($generator->getVipStyle($game) . "\r\n" . $generator->getZombieStyle($game))->parse();
+        self::assertInstanceOf(Evo6GameMock::class, $parsed);
+
+        self::assertSame(
+            [true, 3, 20, true, 2, 30],
+            [
+                $parsed->vipSettings->on,
+                $parsed->vipSettings->lives,
+                $parsed->vipSettings->ammo,
+                $parsed->zombieSettings->on,
+                $parsed->zombieSettings->lives,
+                $parsed->zombieSettings->ammo,
+            ],
+        );
     }
 }
