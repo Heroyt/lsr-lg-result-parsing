@@ -109,7 +109,7 @@ class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
      * @return string
      */
     public function getVipStyle(Evo6GameInterface $game): string {
-        $vipOn = $game->gameStyleType === GameStyleType::VIP ? 1 : 0;
+        $vipOn = $game->vipSettings->on || $game->gameStyleType === GameStyleType::VIP ? 1 : 0;
         $vipBazooka = $game->vipSettings->hitType === HitType::BAZOOKA ? 1 : 0;
         $vipDouble = $game->vipSettings->hitType === HitType::DOUBLE ? 1 : 0;
         $vipTenfold = $game->vipSettings->hitType === HitType::TENFOLD ? 1 : 0;
@@ -117,7 +117,7 @@ class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
         $vipBlastShots = $game->vipSettings->blastShots ? 1 : 0;
         $vipChangeRespawn = $game->vipSettings->respawn !== $game->respawn ? 1 : 0;
         return <<<LMXGAME
-            VIPSTYLE{{$vipOn},{$game->vipSettings->lives},{$game->vipSettings->ammo}},{$vipBazooka},0,{$game->vipSettings->killTeam},{$game->vipSettings->vipHitScore},1,{$vipDouble},{$vipTenfold},{$vipIgnoreTeammateHits},0,{$vipChangeRespawn},{$game->vipSettings->respawn},{$vipBlastShots},0,0,0}#
+            VIPSTYLE{{$vipOn},{$game->vipSettings->lives},{$game->vipSettings->ammo},{$vipBazooka},0,{$game->vipSettings->killTeam},{$game->vipSettings->vipHitScore},1,{$vipDouble},{$vipTenfold},{$vipIgnoreTeammateHits},0,{$vipChangeRespawn},{$game->vipSettings->respawn},{$vipBlastShots},0,0,0}#
             LMXGAME;
     }
 
@@ -126,8 +126,9 @@ class ResultsGenerator extends \Lsr\Lg\Results\LaserMaxx\ResultsGenerator
      * @return string
      */
     public function getZombieStyle(Evo6GameInterface $game): string {
-        $zombiesOn = ($game->gameStyleType === GameStyleType::ZOMBIES_TEAM || $game->gameStyleType === GameStyleType::ZOMBIES_SOLO) ?
-            1 : 0;
+        $zombiesOn = $game->zombieSettings->on
+            || $game->gameStyleType === GameStyleType::ZOMBIES_TEAM
+            || $game->gameStyleType === GameStyleType::ZOMBIES_SOLO ? 1 : 0;
         $zombiesSpecial = $game->zombieSettings->zombieSpecial ? 1 : 0;
         $infectHits = $game->zombieSettings->infectHits - 1;
         return <<<LMXGAME
