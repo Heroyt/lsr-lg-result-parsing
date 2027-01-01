@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- LaserMaxx scoring stored in a database: `scoring_death_own` received the team hit score (`hitOwn`) instead of the team death score (`deathOwn`). Rows written by earlier versions keep the wrong value; only the game's results file holds the right one.
+- LaserMaxx scoring read from a database: the highscore was read from a column that does not exist, so it came back as 0 and the next save stored 0.
+- EVO-6: VIP and zombie settings are `on` for the VIP and zombie game types. The consoles write 0 into `VIPSTYLE[0]` and `VAMPIRESTYLE[0]` even then.
+
 ## 0.2.0
 
 Applications on `^0.1` do not receive this release; widen the constraint to `^0.2` to adopt it.

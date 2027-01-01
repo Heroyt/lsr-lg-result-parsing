@@ -58,7 +58,7 @@ class Scoring implements InsertExtendInterface
             /** @phpstan-ignore cast.int */
             (int)($row->scoring_power_shield ?? 0),
             /** @phpstan-ignore cast.int */
-            (int)($row->highscore ?? 0),
+            (int)($row->scoring_highscore ?? 0),
             /** @phpstan-ignore cast.int */
             AccuracyBonus::tryFrom((int)($row->scoring_accuracy_bonus ?? 0)) ?? AccuracyBonus::OFF,
             /** @phpstan-ignore cast.int */
@@ -77,7 +77,7 @@ class Scoring implements InsertExtendInterface
         $data['scoring_hit_other'] = $this->hitOther;
         $data['scoring_hit_own'] = $this->hitOwn;
         $data['scoring_death_other'] = $this->deathOther;
-        $data['scoring_death_own'] = $this->hitOwn;
+        $data['scoring_death_own'] = $this->deathOwn;
         $data['scoring_hit_pod'] = $this->hitPod;
         $data['scoring_shot'] = $this->shot;
         $data['scoring_power_machine_gun'] = $this->machineGun;
